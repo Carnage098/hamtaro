@@ -1,54 +1,270 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fun Row — Les tournois Yu-Gi-Oh!</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111313">
+<title>Hamtaro Cup · Fun Row</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:#111;color:#faf9f6;font:1rem/1.5 Arial,Helvetica,sans-serif}a{color:inherit}button,summary{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #eaa769;outline-offset:4px}nav,footer,.controls,.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}nav{position:sticky;top:0;z-index:4;background:#111;padding:.8rem 5vw;border-bottom:1px solid #444}nav a,footer a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}.brand{font-weight:900;letter-spacing:-.08em;font-size:1.75rem}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(80svh,55rem);display:grid;align-content:end;padding:9rem 6vw 2rem;background:#172326}.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:-3;opacity:0;transition:opacity .65s}.art.current{opacity:1}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,transparent 85%),linear-gradient(0deg,#000e,transparent 65%);z-index:-1}h1,h2,p{margin:0}.hero h1{font:700 clamp(3.8rem,10vw,10rem)/.89 Arial,sans-serif;letter-spacing:-.085em;max-width:10ch;margin:.7rem 0 1.6rem}.btn{display:inline-block;justify-self:start;background:#fff;color:#111;padding:.8rem 1.4rem;text-decoration:none;font-weight:bold}.btn:hover{background:#efe3da}.controls{margin-top:3rem;border-top:1px solid #fff7;padding-top:.8rem}.controls button{background:transparent;color:white;border:1px solid #fffa;border-radius:50%;width:2.8rem;height:2.8rem;font-size:1.2rem}.controls button:hover{background:#fff;color:#111}.program{background:#f4f2eb;color:#181818;padding:clamp(3rem,8vw,8rem) 6vw}.bar{align-items:baseline;flex-wrap:wrap;margin-bottom:2rem}h2{font:500 clamp(2.6rem,6vw,6rem)/1 Georgia,serif;letter-spacing:-.055em}details{border-top:1px solid #777}summary{list-style:none;display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center;gap:1rem;padding:1.6rem 0}summary::-webkit-details-marker{display:none}summary strong{font-size:clamp(1.5rem,3vw,3rem);letter-spacing:-.045em}summary:after{content:"+";font-size:1.6rem}details[open] summary:after{content:"−"}details p{padding:0 0 1.5rem}footer{flex-wrap:wrap;padding:2rem 6vw} @media(max-width:600px){.hero{min-height:74svh}.art{object-position:58% center}nav{gap:.6rem}nav a{font-size:.9rem}summary{grid-template-columns:1fr auto}summary span{grid-column:1/-1}.controls{align-items:end}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art{transition:none}}
-</style></head><body>
-<nav aria-label="Navigation principale"><a class="brand" href="/">Fun Row</a><a href="#programme">Programme</a><a href="/archetypes">Archétypes</a></nav>
-<main><section class="hero" aria-label="Les tournois de Fun Row">
-<img class="art current" src="/static/archetype_artworks/f46a9ef1aaaf7613a0e60f65.jpg" alt=""><img class="art" src="/static/archetype_artworks/8df6deef32607add8fdf17ce.jpg" alt=""><img class="art" src="/static/archetype_artworks/d263e0bc7aa1daa32bc90647.jpg" alt="">
-<p>Yu-Gi-Oh! / Fun Row</p><h1>Les tournois du week-end.</h1><a class="btn" href="#programme">Voir les tournois</a>
-<div class="controls"><span id="caption" aria-live="polite">Dragon Blanc aux Yeux Bleus</span><div><button id="prev" aria-label="Illustration précédente">←</button> <button id="next" aria-label="Illustration suivante">→</button></div></div></section>
-<section class="program" id="programme"><div class="bar"><h2>Cette semaine</h2><a href="/tournaments">Calendrier complet</a></div><div id="events"><a href="/tournaments">Consulter les rencontres</a></div></section></main>
-<footer><a class="brand" href="/">Fun Row</a><a href="/matches">Matchs en direct</a><a href="/formats">Formats</a><a href="/guide">Guide des joueurs</a></footer>
+:root{color-scheme:dark;--ink:#111313;--paper:#f5f3ec;--line:#424448;--pad:clamp(20px,5.5vw,88px);--accent:#b6e4ee;font-family:Arial,Helvetica,sans-serif;font-size:100%}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--ink);color:var(--paper)}
+a{color:inherit;text-underline-offset:.24em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #41a8d6;outline-offset:4px}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:20;padding:1rem;background:white;color:black}
+.skip:focus{top:1rem}
+.mast,.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--pad)}
+.mast{height:64px;position:sticky;top:0;z-index:9;background:#111313;border-bottom:1px solid #393c3b}
+.brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:900;letter-spacing:-.07em;font-size:1.5rem;white-space:nowrap}
+.brand::before{content:"";width:1.05rem;height:1.2rem;background:repeating-linear-gradient(110deg,transparent 0 3px,currentColor 3px 6px);transform:skew(-8deg)}
+nav{display:flex;align-items:center;gap:clamp(.8rem,2.5vw,2.7rem)}
+nav a,.foot a{font-size:.93rem;text-decoration:none}
+nav a:hover,.foot a:hover{text-decoration:underline}
+.hero{isolation:isolate;position:relative;overflow:hidden;--accent:#b6e4ee;background:#0c1418;transition:background .45s}
+.hero[data-slide="1"]{--accent:#ffa5a9;background:#211115}
+.hero[data-slide="2"]{--accent:#cfb9f5;background:#181321}
+.stage{position:relative;display:grid;min-height:clamp(440px,62svh,665px);align-items:center}
+.visual{position:absolute;inset:0 0 0 39%;overflow:hidden;touch-action:pan-y}
+.frame{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:0;transition:opacity .55s ease,transform 1s ease;transform:scale(1.035)}
+.frame.is-on{opacity:1;transform:scale(1)}
+.frame:nth-child(1){object-position:52% 27%}
+.frame:nth-child(2){object-position:50% 44%}
+.frame:nth-child(3){object-position:52% 18%}
+.visual::after{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(90deg,#0c1418 0%,transparent 28%),linear-gradient(0deg,#0a1012ac,transparent 24%)}
+[data-slide="1"] .visual::after{background:linear-gradient(90deg,#211115,transparent 28%),linear-gradient(0deg,#160b0cac,transparent 24%)}
+[data-slide="2"] .visual::after{background:linear-gradient(90deg,#181321,transparent 28%),linear-gradient(0deg,#100b19ac,transparent 24%)}
+.intro{position:relative;z-index:1;pointer-events:none;padding:3.25rem var(--pad);width:fit-content}
+.intro a{pointer-events:auto}
+.kicker{display:flex;align-items:center;gap:.8rem;margin:0 0 1.15rem;color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.kicker::before{content:"";width:2.4rem;height:2px;background:currentColor}
+h1{margin:0;font-size:clamp(5.2rem,10.7vw,11rem);font-weight:800;line-height:.8;letter-spacing:-.085em}
+h1 em{font-family:Georgia,serif;font-size:1.04em;letter-spacing:-.08em;font-weight:400}
+.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:1.6rem;padding:.85rem 1.1rem;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:bold;margin-top:2rem}
+.cta span{transition:transform .2s}.cta:hover span{transform:translateY(3px)}
+.legend{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.2rem;background:#111313;padding:1.1rem var(--pad);border-block:1px solid #393c3b}
+.caption{min-width:0;display:flex;align-items:center;gap:1.1rem}
+.meter{display:flex;gap:4px;align-self:stretch;align-items:center}
+.meter i{display:block;width:4px;height:20px;background:#484c4e;transform:skew(-10deg)}
+.meter i.on{background:var(--accent)}
+.caption small{display:block;font-size:.78rem;margin-bottom:.2rem;color:#bfc0c0}
+.caption a{text-decoration:none;font-size:clamp(.96rem,1.65vw,1.35rem);font-weight:600}
+.caption a:hover{text-decoration:underline}
+.controls{display:flex;align-items:center;gap:.65rem}
+.controls button{border:1px solid #818483;background:transparent;width:44px;height:44px;border-radius:50%;font-size:1.25rem}
+.controls button:hover{background:var(--accent);color:#111;border-color:transparent}
+.program{background:var(--paper);color:var(--ink);color-scheme:light;padding:clamp(3rem,6vw,6rem) var(--pad)}
+.headline{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;padding-bottom:1.65rem}
+.headline h2{font:500 clamp(3rem,6.3vw,6rem)/.98 Georgia,serif;letter-spacing:-.068em;margin:0}
+#week-label:not(:empty){display:block;margin-bottom:.65rem;font-size:.95rem;color:#55564f}
+.headline a,.meet-link{font-weight:bold;text-decoration-thickness:1px}
+.meet{border-top:1px solid #969791}
+.meet:last-child{border-bottom:1px solid #969791}
+.meet-summary{list-style:none;cursor:pointer;display:grid;align-items:center;grid-template-columns:minmax(135px,1fr) minmax(125px,1.5fr) minmax(115px,.8fr) 42px;gap:1rem;padding:1.45rem 0}
+.meet-summary::-webkit-details-marker{display:none}
+.meet-date{font-size:.98rem}.meet-day,.meet-time{display:block}.meet-time{margin-top:.25rem;color:#575952;font-variant-numeric:tabular-nums}
+.meet-name{font:600 clamp(1.5rem,3vw,3rem)/1.05 Arial,sans-serif;letter-spacing:-.055em}
+.meet-status{font-size:.88rem}
+.meet-toggle{width:40px;height:40px;border-radius:50%;border:1px solid #aaa;display:grid;place-items:center;color:transparent;font-size:0}
+.meet-toggle::after{content:"+";font:400 1.45rem Arial;color:var(--ink)}
+.meet[open] .meet-toggle::after{content:"−"}
+.meet-summary:hover .meet-name{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}
+.meet-body{padding:0 0 1.65rem}.meet-facts{display:flex;flex-wrap:wrap;gap:1.5rem 3.2rem;margin:0 0 1.4rem}.meet-facts dt{color:#535750;font-size:.88rem;margin-bottom:.25rem}.meet-facts dd{margin:0;font-weight:600}
+.meet-message{padding-block:1rem}.meet-retry{color:var(--ink);background:transparent;border:1px solid;padding:.55rem .8rem}
+.foot{padding-block:2rem;flex-wrap:wrap}.foot div{display:flex;gap:1.3rem;flex-wrap:wrap}
+@media(max-width:680px){
+ .mast{height:58px}nav a{font-size:.9rem}
+ .stage{display:flex;align-items:end;min-height:clamp(410px,63svh,560px)}
+ .visual{inset:0 0 7% 12%}
+ .visual::after,[data-slide] .visual::after{background:linear-gradient(0deg,#101415 0%,#10141550 46%,transparent 75%),linear-gradient(90deg,#101415,transparent 23%)}
+ .hero[data-slide]{background:#101415}
+ .intro{padding:0 var(--pad) 1.6rem}
+ h1{font-size:clamp(4.7rem,16vw,6.8rem);text-shadow:0 2px 16px #0005}
+ .kicker{margin-bottom:.8rem;text-shadow:0 1px 4px #000}
+ .cta{margin-top:1.35rem}
+ .legend{padding-block:.9rem;gap:.6rem}
+ .meter{display:none}.controls{gap:.4rem}
+ .meet-summary{grid-template-columns:1fr 40px;gap:.45rem;padding:1.1rem 0}
+ .meet-date,.meet-name,.meet-status{grid-column:1}
+ .meet-toggle{grid-column:2;grid-row:1/4}
+ .meet-facts{display:grid;gap:.85rem}
+ .foot{align-items:start}
+}
+@media(max-width:380px){nav{gap:.7rem}.mast{padding-inline:14px}.brand{font-size:1.25rem}.controls button{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#programme">Passer au programme</a>
+<header class="mast"><a class="brand" href="/" aria-label="Fun Row, accueil">Fun Row</a><nav aria-label="Navigation principale"><a href="#programme">Programme</a><a href="/matches">Matchs</a><a href="/archetypes">Archétypes</a></nav></header>
+<main>
+<section class="hero" data-slide="0" aria-label="Hamtaro Cup et galerie des archétypes">
+  <div class="stage">
+    <div class="visual" aria-hidden="true">
+      <img class="frame is-on" src="/static/archetype_artworks/f46a9ef1aaaf7613a0e60f65.jpg" alt="" fetchpriority="high">
+      <img class="frame" src="/static/archetype_artworks/8df6deef32607add8fdf17ce.jpg" alt="">
+      <img class="frame" src="/static/archetype_artworks/d263e0bc7aa1daa32bc90647.jpg" alt="">
+    </div>
+    <div class="intro"><p class="kicker">Tournois Yu-Gi-Oh!</p><h1>Hamtaro<br><em>Cup.</em></h1><a class="cta" href="#programme">Voir le programme <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <div class="legend">
+    <div class="caption">
+      <span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+      <div aria-live="polite" aria-atomic="true"><small>Les cartes de Fun Row</small><a id="card-link" href="/archetypes/blue-eyes">Dragon Blanc aux Yeux Bleus <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="controls" aria-label="Changer d’illustration" role="group"><button id="prev" aria-label="Illustration précédente">←</button><button id="next" aria-label="Illustration suivante">→</button></div>
+  </div>
+</section>
+<section class="program" id="programme" aria-labelledby="weekly-title">
+  <div class="headline"><div><span id="week-label"></span><h2 id="weekly-title">Cette semaine</h2></div><a href="/tournaments">Calendrier complet</a></div>
+  <div id="events"><a href="/tournaments">Consulter le calendrier</a></div>
+</section>
+</main>
+<footer class="foot"><a class="brand" href="/">Fun Row</a><div><a href="/formats">Formats de jeu</a><a href="/guide">Guide des joueurs</a><a href="https://discord.gg/ZGUhg8yTZC">Rejoindre Discord</a></div></footer>
 <script>
-const cards=[...document.querySelectorAll('.art')];
-const names=['Dragon Blanc aux Yeux Bleus','Dragon Rose Noire','D/D/D Deviser King Deus Machinex'];
-let active=0;
-function slide(step){
- cards[active].classList.remove('current');
- active=(active+step+cards.length)%cards.length;
- cards[active].classList.add('current');
- document.querySelector('#caption').textContent=names[active];
+const hero = document.querySelector('.hero');
+const art = hero.querySelector('.visual');
+const frames = [...art.querySelectorAll('img')];
+const markers = [...hero.querySelectorAll('.meter i')];
+const cardLink = document.querySelector('#card-link');
+const gallery = [
+  {name:'Dragon Blanc aux Yeux Bleus',slug:'blue-eyes'},
+  {name:'Dragon Rose Noire',slug:'rose-noir'},
+  {name:'D/D/D Roi Planificateur Deus Machinex',slug:'d-d-d'}
+];
+let activeSlide = 0;
+function changeSlide(step) {
+  activeSlide = (activeSlide + step + gallery.length) % gallery.length;
+  const card = gallery[activeSlide];
+  hero.dataset.slide = String(activeSlide);
+  frames.forEach((image, index) => image.classList.toggle('is-on', index === activeSlide));
+  markers.forEach((mark, index) => mark.classList.toggle('on', index === activeSlide));
+  cardLink.firstChild.textContent = card.name + ' ';
+  cardLink.href = '/archetypes/' + card.slug;
 }
-document.querySelector('#prev').onclick=()=>slide(-1);
-document.querySelector('#next').onclick=()=>slide(1);
-async function showProgram(){
- const response=await fetch('/');
- if(!response.ok)return;
- const page=new DOMParser().parseFromString(await response.text(),'text/html');
- const grid=page.querySelector('[data-weekly-program]');
- if(!grid)return;
- const list=document.createDocumentFragment();
- for(const event of grid.querySelectorAll('.cup-event')){
-  const read=selector=>event.querySelector(selector)?.textContent.trim() || '';
-  const details=document.createElement('details');
-  const summary=document.createElement('summary');
-  const day=document.createElement('span');
-  day.textContent=read('.cup-event-top span')+' · '+read('.cup-event-time');
-  const name=document.createElement('strong');
-  name.textContent=read('h3');
-  summary.append(day,name);
-  const info=document.createElement('p');
-  const facts=[...event.querySelectorAll('.cup-event-facts > div')].map(row=>[...row.children].map(node=>node.textContent.trim()).join(' : '));
-  info.textContent=[read('.cup-badge'),...facts].filter(Boolean).join(' · ');
-  details.append(summary,info);
-  const link=event.querySelector('.cup-event-bottom a');
-  if(link){const action=document.createElement('p');action.append(link.cloneNode(true));details.append(action)}
-  list.append(details);
- }
- if(list.childNodes.length)document.querySelector('#events').replaceChildren(list);
- else if(grid.querySelector('.cup-empty'))document.querySelector('#events').textContent='Aucun tournoi prévu cette semaine.';
-}
-showProgram().catch(()=>{});
-</script></body></html>
+document.querySelector('#prev').addEventListener('click', () => changeSlide(-1));
+document.querySelector('#next').addEventListener('click', () => changeSlide(1));
+hero.querySelector('.controls').addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  changeSlide(event.key === 'ArrowRight' ? 1 : -1);
+});
+let contact;
+art.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.pointerType === 'mouse') return;
+  contact = {x:event.clientX, y:event.clientY, id:event.pointerId};
+  art.setPointerCapture(event.pointerId);
+});
+art.addEventListener('pointercancel', () => {contact = null;});
+art.addEventListener('pointerup', event => {
+  if (!contact || contact.id !== event.pointerId) return;
+  const delta = event.clientX - contact.x;
+  if (Math.abs(delta) > 44 && Math.abs(delta) > 1.4 * Math.abs(event.clientY - contact.y)) changeSlide(delta < 0 ? 1 : -1);
+  contact = null;
+});
+</script>
+<script>
+(() => {
+  const container = document.getElementById('events');
+  if (!container) return;
+
+  const element = (tag, className, value) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value) node.textContent = value;
+    return node;
+  };
+  const read = (parent, selector) => parent.querySelector(selector)?.textContent.trim() || '';
+
+  function createMeet(card) {
+    const meet = element('details', 'meet');
+    const summary = element('summary', 'meet-summary');
+    const date = element('span', 'meet-date');
+    const day = read(card, '.cup-event-top span');
+    const hours = read(card, '.cup-event-time').replace(/\s*→\s*/g, ' – ');
+    date.append(element('span', 'meet-day', day), document.createTextNode(' '), element('span', 'meet-time', hours));
+    const toggle = element('span', 'meet-toggle');
+    toggle.setAttribute('aria-hidden', 'true');
+    summary.append(date, element('strong', 'meet-name', read(card, 'h3')),
+      element('span', 'meet-status', read(card, '.cup-badge')), toggle);
+
+    const body = element('div', 'meet-body');
+    const facts = element('dl', 'meet-facts');
+    const addFact = (label, value) => {
+      if (!label || !value) return;
+      const fact = element('div');
+      fact.append(element('dt', '', label), element('dd', '', value));
+      facts.append(fact);
+    };
+    for (const fact of card.querySelectorAll('.cup-event-facts > div')) {
+      addFact(read(fact, 'dt'), read(fact, 'dd'));
+    }
+    addFact('Plateforme', read(card, '.cup-event-platform'));
+    addFact('Code', read(card, '.cup-event-bottom code'));
+    body.append(facts);
+
+    const source = card.querySelector('.cup-event-bottom a[href]');
+    if (source) {
+      const url = new URL(source.getAttribute('href'), location.origin);
+      if (url.origin === location.origin) {
+        const link = element('a', 'meet-link', source.textContent.replace(/\s*→\s*$/, '').trim());
+        link.href = url.pathname + url.search + url.hash;
+        body.append(link);
+      }
+    }
+    meet.append(summary, body);
+    return meet;
+  }
+
+  async function loadWeek() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 14000);
+    const retrying = container.contains(document.activeElement) && document.activeElement.classList.contains('meet-retry');
+    container.setAttribute('aria-busy', 'true');
+    try {
+      const response = await fetch('/', {signal: controller.signal, cache: 'no-cache'});
+      if (!response.ok) throw new Error('Programme inaccessible');
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const grid = page.querySelector('[data-weekly-program]');
+      if (!grid) throw new Error('Programme indisponible');
+      const cards = Array.from(grid.querySelectorAll('.cup-event'));
+      if (cards.length) {
+        container.replaceChildren(...cards.map(createMeet));
+      } else if (grid.querySelector('.cup-empty')) {
+        const empty = element('p', 'meet-message', 'Aucun tournoi prévu cette semaine.');
+        container.replaceChildren(empty);
+      } else {
+        throw new Error('Programme incomplet');
+      }
+      const label = document.getElementById('week-label');
+      if (label) label.textContent = read(page, '#cette-semaine .eyebrow');
+      if (retrying) {
+        const target = container.querySelector('summary') || container;
+        if (target === container) target.tabIndex = -1;
+        target.focus({preventScroll: true});
+      }
+    } catch {
+      const message = element('p', 'meet-message', 'Le programme n’a pas pu être chargé.');
+      const retry = element('button', 'meet-retry', 'Réessayer');
+      retry.type = 'button';
+      retry.addEventListener('click', () => {
+        retry.disabled = true;
+        loadWeek();
+      });
+      const link = element('a', 'meet-link', 'Consulter le calendrier');
+      link.href = '/tournaments';
+      container.replaceChildren(message, retry, document.createTextNode(' '), link);
+      if (retrying) retry.focus({preventScroll: true});
+    } finally {
+      clearTimeout(timeout);
+      container.removeAttribute('aria-busy');
+    }
+  }
+  loadWeek();
+})();
+
+</script>
+</body>
+</html>
