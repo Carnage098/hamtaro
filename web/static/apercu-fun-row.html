@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fun Row — Les tournois Yu-Gi-Oh!</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:#111;color:#faf9f6;font:1rem/1.5 Arial,Helvetica,sans-serif}a{color:inherit}button,summary{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #eaa769;outline-offset:4px}nav,footer,.controls,.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}nav{position:sticky;top:0;z-index:4;background:#111;padding:.8rem 5vw;border-bottom:1px solid #444}nav a,footer a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}.brand{font-weight:900;letter-spacing:-.08em;font-size:1.75rem}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(80svh,55rem);display:grid;align-content:end;padding:9rem 6vw 2rem;background:#172326}.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:-3;opacity:0;transition:opacity .65s}.art.current{opacity:1}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,transparent 85%),linear-gradient(0deg,#000e,transparent 65%);z-index:-1}h1,h2,p{margin:0}.hero h1{font:700 clamp(3.8rem,10vw,10rem)/.89 Arial,sans-serif;letter-spacing:-.085em;max-width:10ch;margin:.7rem 0 1.6rem}.btn{display:inline-block;justify-self:start;background:#fff;color:#111;padding:.8rem 1.4rem;text-decoration:none;font-weight:bold}.btn:hover{background:#efe3da}.controls{margin-top:3rem;border-top:1px solid #fff7;padding-top:.8rem}.controls button{background:transparent;color:white;border:1px solid #fffa;border-radius:50%;width:2.8rem;height:2.8rem;font-size:1.2rem}.controls button:hover{background:#fff;color:#111}.program{background:#f4f2eb;color:#181818;padding:clamp(3rem,8vw,8rem) 6vw}.bar{align-items:baseline;flex-wrap:wrap;margin-bottom:2rem}h2{font:500 clamp(2.6rem,6vw,6rem)/1 Georgia,serif;letter-spacing:-.055em}details{border-top:1px solid #777}summary{list-style:none;display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center;gap:1rem;padding:1.6rem 0}summary::-webkit-details-marker{display:none}summary strong{font-size:clamp(1.5rem,3vw,3rem);letter-spacing:-.045em}summary:after{content:"+";font-size:1.6rem}details[open] summary:after{content:"−"}details p{padding:0 0 1.5rem}footer{flex-wrap:wrap;padding:2rem 6vw} @media(max-width:600px){.hero{min-height:74svh}.art{object-position:58% center}nav{gap:.6rem}nav a{font-size:.9rem}summary{grid-template-columns:1fr auto}summary span{grid-column:1/-1}.controls{align-items:end}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art{transition:none}}
+</style></head><body>
+<nav aria-label="Navigation principale"><a class="brand" href="/">Fun Row</a><a href="#programme">Programme</a><a href="/archetypes">Archétypes</a></nav>
+<main><section class="hero" aria-label="Les tournois de Fun Row">
+<img class="art current" src="/static/archetype_artworks/f46a9ef1aaaf7613a0e60f65.jpg" alt=""><img class="art" src="/static/archetype_artworks/8df6deef32607add8fdf17ce.jpg" alt=""><img class="art" src="/static/archetype_artworks/d263e0bc7aa1daa32bc90647.jpg" alt="">
+<p>Yu-Gi-Oh! / Fun Row</p><h1>Les tournois du week-end.</h1><a class="btn" href="#programme">Voir les tournois</a>
+<div class="controls"><span id="caption" aria-live="polite">Dragon Blanc aux Yeux Bleus</span><div><button id="prev" aria-label="Illustration précédente">←</button> <button id="next" aria-label="Illustration suivante">→</button></div></div></section>
+<section class="program" id="programme"><div class="bar"><h2>Cette semaine</h2><a href="/tournaments">Calendrier complet</a></div><div id="events"><a href="/tournaments">Consulter les rencontres</a></div></section></main>
+<footer><a class="brand" href="/">Fun Row</a><a href="/matches">Matchs en direct</a><a href="/formats">Formats</a><a href="/guide">Guide des joueurs</a></footer>
+<script>
+const cards=[...document.querySelectorAll('.art')];
+const names=['Dragon Blanc aux Yeux Bleus','Dragon Rose Noire','D/D/D Deviser King Deus Machinex'];
+let active=0;
+function slide(step){
+ cards[active].classList.remove('current');
+ active=(active+step+cards.length)%cards.length;
+ cards[active].classList.add('current');
+ document.querySelector('#caption').textContent=names[active];
+}
+document.querySelector('#prev').onclick=()=>slide(-1);
+document.querySelector('#next').onclick=()=>slide(1);
+async function showProgram(){
+ const response=await fetch('/');
+ if(!response.ok)return;
+ const page=new DOMParser().parseFromString(await response.text(),'text/html');
+ const grid=page.querySelector('[data-weekly-program]');
+ if(!grid)return;
+ const list=document.createDocumentFragment();
+ for(const event of grid.querySelectorAll('.cup-event')){
+  const read=selector=>event.querySelector(selector)?.textContent.trim() || '';
+  const details=document.createElement('details');
+  const summary=document.createElement('summary');
+  const day=document.createElement('span');
+  day.textContent=read('.cup-event-top span')+' · '+read('.cup-event-time');
+  const name=document.createElement('strong');
+  name.textContent=read('h3');
+  summary.append(day,name);
+  const info=document.createElement('p');
+  const facts=[...event.querySelectorAll('.cup-event-facts > div')].map(row=>[...row.children].map(node=>node.textContent.trim()).join(' : '));
+  info.textContent=[read('.cup-badge'),...facts].filter(Boolean).join(' · ');
+  details.append(summary,info);
+  const link=event.querySelector('.cup-event-bottom a');
+  if(link){const action=document.createElement('p');action.append(link.cloneNode(true));details.append(action)}
+  list.append(details);
+ }
+ if(list.childNodes.length)document.querySelector('#events').replaceChildren(list);
+ else if(grid.querySelector('.cup-empty'))document.querySelector('#events').textContent='Aucun tournoi prévu cette semaine.';
+}
+showProgram().catch(()=>{});
+</script></body></html>
