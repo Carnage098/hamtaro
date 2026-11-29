@@ -143,12 +143,21 @@ async def _apply_catalog_artwork(
 
 
 async def _new_catalog_archetype(
+    site: "PublicWebsiteCog",
     service: ArchetypeMetaService,
     guild_id: str,
     catalog: dict[str, Any],
 ) -> dict[str, Any]:
     name = service.normalize_deck_name(catalog.get("name"))
-    state = await service.ensure_default_artwork(guild_id, name)
+    if str(catalog.get("artwork_url") or "").startswith("/static/"):
+        # Le catalogue fournit déjà une image locale. Seule une proposition approuvée la remplace.
+        row = await site.bot.db.fetchone(
+            "SELECT * FROM archetype_artwork_state WHERE guild_id = ? AND deck_key = ?",
+            (guild_id, service.deck_key(name)),
+        )
+        state = _row_dict(row) or {}
+    else:
+        state = await service.ensure_default_artwork(guild_id, name)
     artwork = service._display_artwork(state)
     remote_url = str(artwork.get("image_url") or "")
     artwork["remote_image_url"] = remote_url if remote_url.startswith("https://") else None
@@ -257,6 +266,7 @@ async def _merged_archetypes(
             await _apply_catalog_artwork(service, guild_id, item, catalog)
         else:
             merged[key] = await _new_catalog_archetype(
+                site,
                 service,
                 guild_id,
                 catalog,

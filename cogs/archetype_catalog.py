@@ -4,10 +4,12 @@ import re
 import unicodedata
 from typing import Any
 
+import aiosqlite
 import discord
 from discord import app_commands
 from discord.ext import commands
 
+from config import DATABASE
 from utils.embeds import error_embed, success_embed
 from utils.permissions import is_staff_member
 
@@ -20,6 +22,56 @@ def normalize_archetype_name(value: str) -> str:
     return " ".join(text.split())
 
 
+# Fiches éditoriales livrées au club en novembre 2026.
+CLUB_ARCHETYPES = (
+    (
+        "Calice du Monde", "calice-du-monde",
+        "Les aventuriers de l’Héritage du Monde utilisent des monstres Normaux pour commencer leurs Invocations Lien.",
+        "Place les monstres Lien de façon à libérer les zones pointées par leurs flèches et à prolonger tes Invocations.",
+    ),
+    (
+        "Seigneur Lumière", "seigneur-lumiere",
+        "Les Seigneurs Lumière envoient des cartes du dessus du Deck au Cimetière. Minerva la Glorifiée exploite ce mécanisme.",
+        "Accumule des monstres de noms différents au Cimetière pour préparer l’arrivée du Dragon du Jugement.",
+    ),
+    (
+        "Six Samouraïs", "six-samourais",
+        "Ces Guerriers se soutiennent sur le Terrain. Leur Synchro emblématique, Shi En, peut annuler l’activation d’une Magie ou d’un Piège.",
+        "Associe un Syntoniseur Guerrier à un autre Six Samouraïs pour accéder aux Invocations Synchro.",
+    ),
+    (
+        "Marqué", "marque",
+        "Albaz le Déchu est au centre de cet archétype Fusion. Les dragons de l’Extra Deck utilisent Albaz ou ses alliés pour intervenir pendant le duel.",
+        "Prépare les Matériels Fusion d’Albion ou de Lubellion pour accéder à Miroirjade et menacer les monstres adverses.",
+    ),
+)
+
+
+async def seed_club_archetypes(guild_id: str, database_path: str) -> None:
+    # Une transaction isolée protège les éditions du staff et les redémarrages simultanés.
+    marker = f"funrow.catalog.2026-11:{guild_id}"
+    async with aiosqlite.connect(database_path, timeout=15) as db:
+        await db.execute("BEGIN IMMEDIATE")
+        async with db.execute("SELECT 1 FROM metadata WHERE key = ?", (marker,)) as cursor:
+            if await cursor.fetchone():
+                return
+        await db.executemany(
+            """
+            INSERT INTO archetype_catalog (
+                guild_id, name, normalized_name, description, playstyle, artwork_url
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(guild_id, normalized_name) DO NOTHING
+            """,
+            [
+                (guild_id, name, normalize_archetype_name(name), description, style,
+                 f"/static/funrow-artworks/{slug}-carte.webp")
+                for name, slug, description, style in CLUB_ARCHETYPES
+            ],
+        )
+        await db.execute("INSERT INTO metadata (key, value) VALUES (?, '1')", (marker,))
+        await db.commit()
+
+
 class ArchetypeCatalogCog(commands.Cog):
     """Catalogue de decks indépendant des inscriptions de joueurs."""
 
@@ -29,6 +81,13 @@ class ArchetypeCatalogCog(commands.Cog):
 
     async def cog_load(self) -> None:
         await self._ensure_table()
+
+    @commands.Cog.listener()
+    async def on_ready(self) -> None:
+        site = self.bot.get_cog("PublicWebsiteCog")
+        guild_id = site._public_guild_id() if site else None
+        if guild_id:
+            await seed_club_archetypes(guild_id, DATABASE)
 
     async def _ensure_table(self) -> None:
         await self.db.execute(

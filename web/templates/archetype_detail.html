@@ -11,6 +11,9 @@
     <a class="back-link" href="/archetypes{% if selected_format %}?format={{ selected_format }}{% endif %}">← Retour à la méta</a>
     <span class="archetype-kicker">ARCHÉTYPE / DECK</span>
     <h1>{{ archetype.deck }}</h1>
+    {% if archetype.description %}<p>{{ archetype.description }}</p>{% endif %}
+    {% if archetype.playstyle %}<p>{{ archetype.playstyle }}</p>{% endif %}
+    {% if archetype.artwork.source != 'catalog' %}
     <p class="detail-card-name">Artwork : <strong>{{ archetype.artwork.card_name or 'Hamtaro' }}</strong></p>
     <p>
       {% if archetype.artwork.source == 'community' %}
@@ -19,6 +22,7 @@
         🐹 Artwork prédéfini par Hamtaro.
       {% endif %}
     </p>
+    {% endif %}
     <div class="detail-stats">
       <div><strong>{{ "%.1f"|format(archetype.win_rate) }}%</strong><span>win rate</span></div>
       <div><strong>{{ archetype.players }}</strong><span>joueurs</span></div>
