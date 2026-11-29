@@ -51,7 +51,7 @@ h1 em{font-family:Georgia,serif;font-size:1.04em;letter-spacing:-.08em;font-weig
 .meter i.on{background:var(--accent)}
 .caption small{display:block;font-size:.78rem;margin-bottom:.2rem;color:#bfc0c0}
 .caption a{text-decoration:none;font-size:clamp(.96rem,1.65vw,1.35rem);font-weight:600}
-.caption a:hover{text-decoration:underline}
+.link-mark{display:inline-block;width:.42em;height:.42em;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);vertical-align:.15em;margin-left:.35em}.caption a:hover{text-decoration:underline}
 .controls{display:flex;align-items:center;gap:.65rem}
 .controls button{border:1px solid #818483;background:transparent;width:44px;height:44px;border-radius:50%;font-size:1.25rem}
 .controls button:hover{background:var(--accent);color:#111;border-color:transparent}
@@ -92,7 +92,7 @@ h1 em{font-family:Georgia,serif;font-size:1.04em;letter-spacing:-.08em;font-weig
  .meet-facts{display:grid;gap:.85rem}
  .foot{align-items:start}
 }
-@media(max-width:380px){nav{gap:.7rem}.mast{padding-inline:14px}.brand{font-size:1.25rem}.controls button{width:42px;height:42px}}
+@media(max-width:380px){nav{gap:.8rem;justify-content:space-between}nav a{font-size:.875rem}.mast{height:auto;padding:8px 16px;align-items:start;flex-direction:column;gap:6px}html{scroll-padding-top:6rem}.brand{font-size:1.25rem}.controls button{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -112,7 +112,7 @@ h1 em{font-family:Georgia,serif;font-size:1.04em;letter-spacing:-.08em;font-weig
   <div class="legend">
     <div class="caption">
       <span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
-      <div aria-live="polite" aria-atomic="true"><small>Les cartes de Fun Row</small><a id="card-link" href="/archetypes/blue-eyes">Dragon Blanc aux Yeux Bleus <span aria-hidden="true">↗</span></a></div>
+      <div aria-live="polite" aria-atomic="true"><small>Les cartes de Fun Row</small><a id="card-link" href="/archetypes/blue-eyes">Dragon Blanc aux Yeux Bleus <span class="link-mark" aria-hidden="true"></span></a></div>
     </div>
     <div class="controls" aria-label="Changer d’illustration" role="group"><button id="prev" aria-label="Illustration précédente">←</button><button id="next" aria-label="Illustration suivante">→</button></div>
   </div>
