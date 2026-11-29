@@ -1,8 +1,14 @@
 /* Shared presentation for the public site. Feature-specific layout lives in its own stylesheet. */
 :root {
-    --site-surface: #141e30;
-    --site-border: #33415a;
-    --site-radius: 16px;
+    --background: #19191b;
+    --panel: #27272a;
+    --site-surface: var(--panel);
+    --text: #faf7f1;
+    --muted: #c6c2bd;
+    --gold: #ff8a79;
+    --blue: #96c0ff;
+    --site-border: #49494c;
+    --site-radius: 8px;
 }
 
 .site-header {
@@ -21,7 +27,7 @@
 .nav-group[open] > summary,
 .nav-group:has([aria-current="page"]) > summary,
 .nav-dropdown > a[aria-current="page"] {
-    background: #23324a;
+    background: #39393d;
     color: var(--text);
 }
 
@@ -39,7 +45,7 @@
 
 .main-navigation .nav-discord:hover,
 .page-shell .primary-button:hover {
-    background: #ffda89;
+    background: #ffafa3;
     color: #101a2b;
 }
 
@@ -56,7 +62,7 @@
     min-height: 0;
     border: 1px solid var(--site-border);
     border-radius: var(--site-radius);
-    background: linear-gradient(145deg, #1b2840, #141e30 68%);
+    background: var(--site-surface);
     box-shadow: none;
 }
 
@@ -88,7 +94,7 @@
 .page-shell .home-status-panel {
     padding: clamp(14px, 2vw, 22px);
     border-radius: var(--site-radius);
-    background: #0e1727;
+    background: #202022;
     box-shadow: none;
 }
 
@@ -220,7 +226,7 @@
 }
 
 .format-grid > .format-card:hover {
-    background: #1b2840;
+    background: #303033;
     border-color: var(--gold);
 }
 
@@ -231,7 +237,7 @@
     height: 46px;
     border: 1px solid var(--site-border);
     border-radius: 12px;
-    background: #202e46;
+    background: #343437;
     font-size: 24px;
 }
 
@@ -264,3 +270,12 @@
 
 .format-badge { color: var(--gold); }
 .format-card-meta { color: var(--muted); }
+
+body, .site-header, .site-footer { background: var(--background); }
+.site-header { border-bottom: 3px solid #cf433e; }
+.nav-dropdown, .page-shell .cup-event, .page-shell .cup-anchor-nav a {
+    background: var(--site-surface);
+    border-color: var(--site-border);
+}
+.page-shell .cup-event { box-shadow: inset 0 3px #568be2; }
+.page-shell .cup-event-classic { box-shadow: inset 0 3px #df544b; }
