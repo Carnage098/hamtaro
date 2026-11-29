@@ -1,28 +1,63 @@
 {% extends "base.html" %}
-{% block title %}Les tournois de Fun Row · Hamtaro{% endblock %}
+{% block title %}Hamtaro — Les tournois de Fun Row{% endblock %}
 {% block content %}
-<header class="club-masthead">
-    <h1>Les tournois de Fun Row</h1>
-</header>
+<section class="home-hero" data-home-page>
+    <div class="home-hero-content">
 
-<section class="cup-section club-week" id="cette-semaine" aria-labelledby="weekly-title">
-    <div class="section-heading">
-        <div>
-            <h2 id="weekly-title">Cette semaine</h2>
-            <p>{{ weekly_program.label }}</p>
+        <h1>Les tournois Yu-Gi-Oh!<br>de Fun Row</h1>
+
+        <p class="home-hero-text">
+            Hamtaro est le bot de Jjetgames pour s’inscrire aux tournois, suivre ses matchs et consulter les résultats.
+        </p>
+
+        <div class="home-hero-actions">
+            <a class="primary-button" href="#cette-semaine">
+                Programme de la semaine
+            </a>
+
+            <a class="home-secondary-button" href="/guide">
+                Apprendre à utiliser Hamtaro
+            </a>
         </div>
-        <a class="text-link" href="/tournaments">Voir le calendrier</a>
     </div>
-    {% include "weekly_cards.html" %}
+
+    <aside class="home-status-panel">
+        <div class="home-stat-grid">
+            <article>
+                <small>Inscriptions ouvertes</small>
+                <strong>{{ home_stats.open }}</strong>
+            </article>
+
+            <article>
+                <small>Tournois en cours</small>
+                <strong>{{ home_stats.active }}</strong>
+            </article>
+
+            <article>
+                <small>Tournois archivés</small>
+                <strong>{{ home_stats.archived }}</strong>
+            </article>
+
+            <article>
+                <small>Commandes disponibles</small>
+                <strong>{{ home_stats.commands }}</strong>
+            </article>
+        </div>
+
+        <a href="/tournaments" class="home-status-link">
+            Consulter toute l'activité →
+        </a>
+    </aside>
+</section>
+<section class="cup-section" id="cette-semaine" aria-labelledby="weekly-title">
+  <div class="section-heading"><div><p class="eyebrow">{{ weekly_program.label }}</p><h2 id="weekly-title">Cette semaine</h2></div><a class="text-link" href="/tournaments">Tout le planning →</a></div>
+  {% include "weekly_cards.html" %}
+</section>
+<section class="cup-join cup-section" id="participer" aria-labelledby="join-title">
+  <div><h2 id="join-title">Comment s’inscrire</h2><a class="primary-button" href="{{ social_links.discord }}" target="_blank" rel="noopener noreferrer">Ouvrir Fun Row ↗</a></div>
+  <ol class="cup-steps"><li><strong>Rejoins le serveur</strong><p>Sur Discord, ouvre <code>/hamtaro</code> pour accéder au menu.</p></li><li><strong>Choisis ton tournoi</strong><p>Vérifie le format et l’horaire. Clique sur <b>S’inscrire</b>, puis indique ton deck.</p></li><li><strong>Retrouve ton adversaire</strong><p>Sois prêt à l’heure. Utilise le menu Hamtaro pour suivre ton match et déclarer le résultat.</p></li></ol>
 </section>
 {% if current_tournaments %}
 <section class="cup-section"><div class="section-heading"><div><h2>En cours</h2></div><a class="text-link" href="/matches">Voir les matchs →</a></div><div class="cup-live-grid">{% for tournament in current_tournaments %}<a class="cup-live-card" href="/tournaments/{{ tournament.id }}"><span class="cup-badge">En cours</span><h3>{{ tournament.name }}</h3><p>{{ tournament.participant_count or 0 }} joueurs · {{ tournament.format }}</p><span>Suivre le tournoi →</span></a>{% endfor %}</div></section>
 {% endif %}
-
-<section class="club-links" id="participer" aria-labelledby="join-title">
-    <h2 id="join-title">Participer</h2>
-    <span>Sur le Discord de Fun Row, ouvre <code>/hamtaro</code> et choisis ton tournoi.</span>
-    <a href="{{ social_links.discord }}" target="_blank" rel="noopener noreferrer">Rejoindre le serveur</a>
-    <a href="/guide">Guide des joueurs</a>
-</section>
 {% endblock %}
