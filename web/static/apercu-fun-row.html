@@ -1,185 +1,121 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<meta name="theme-color" content="#102521"><title>Fun Row — Hamtaro Cup</title>
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/static/funrow-gallery/roman.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/static/funrow-gallery/italic.woff2">
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#080808">
+<title>Fun Row — Les tournois Yu-Gi-Oh!</title>
+<link rel="preload" href="/static/funrow-club/dragon.webp" as="image">
 <style>
-@font-face{font-family:Bodoni;src:url('/static/funrow-gallery/roman.woff2') format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:Bodoni;src:url('/static/funrow-gallery/italic.woff2') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
-:root{--cream:#f3eee2;--jade:#102521;--gold:#d5bc8b;--ink:#222620;--muted:#555a50;--pad:clamp(20px,5.6vw,110px);--serif:Bodoni,Georgia,serif;--sans:Arial,Helvetica,sans-serif;--head:68px;color-scheme:light;scroll-behavior:smooth;scroll-padding-top:24px}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.5 var(--sans)}a{color:inherit;text-underline-offset:.24em}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #c38c40;outline-offset:4px}
-.skip{position:fixed;z-index:10;top:-5rem;left:1rem;background:white;color:black;padding:.75rem}.skip:focus{top:1rem}
-.mast,.end{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-inline:var(--pad)}.mast{height:var(--head);background:var(--jade);color:var(--cream);border-bottom:1px solid #ffffff2e}.signature{display:inline-flex;align-items:center;gap:.8rem;text-decoration:none}.monogram{display:grid;place-items:center;border:1px solid #b8a781;width:34px;height:37px;font:italic 500 24px/1 var(--serif);text-indent:-2px}.signature b{font:500 1.24rem var(--serif);letter-spacing:-.05em}.navlinks{display:flex;align-items:center;gap:clamp(.8rem,2.5vw,2.75rem)}
-.navlinks a,.end a{font-size:.88rem;text-decoration:none}.navlinks a:hover,.end a:hover{text-decoration:underline}
-.exhibit{--reveal:0;--tint:#102521;isolation:isolate;position:relative;height:calc(min(80svh,780px) + clamp(115px,16vh,180px));min-height:760px;background:var(--tint);color:var(--cream);transition:background .6s}
-.exhibit[data-slide="1"]{--tint:#321c24}.exhibit[data-slide="2"]{--tint:#252033}
-.stage{position:sticky;top:0;height:min(80svh,780px);min-height:560px;overflow:hidden;isolation:isolate}
-.stage-inner{display:grid;grid-template-columns:1fr 1.02fr;align-items:center;height:100%;margin:0 auto;max-width:1800px;padding:clamp(26px,3vw,50px) var(--pad) 2.35rem;gap:1.5rem}
-.edition{position:relative;z-index:2;padding-left:clamp(0px,2vw,38px)}
-.label{font-size:.75rem;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;font-weight:bold}
-.edition .label{display:flex;align-items:center;gap:.7rem;color:var(--gold);margin:0 0 1.65rem}.edition .label::before{content:"";width:34px;height:1px;background:var(--gold)}
-h1{font:400 clamp(6.4rem,11.9vw,13.4rem)/.77 var(--serif);letter-spacing:-.088em;margin:0 0 2.25rem -.055em}
-h1 em{display:block;font-weight:400;padding-left:.42em;line-height:.93}
-.edition-link{display:inline-flex;align-items:center;gap:1.2rem;font-size:.94rem;text-decoration:none}
-.icon-round{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #bfbdac89;transition:background .25s,color .25s}
-.edition-link:hover .icon-round{background:var(--cream);color:var(--jade)}
-figure{margin:0}.artfolio{position:relative;min-width:0;width:100%;max-width:665px;justify-self:end;align-self:center}
-.art-window{aspect-ratio:1.15;position:relative;overflow:hidden;isolation:isolate;background:#0c1213;border:1px solid #cfbf97b0;outline:1px solid #cfbf9740;outline-offset:5px;touch-action:pan-y}
-.edition-img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;transform:scale(calc(1.58 - .58 * var(--reveal)));opacity:0;transition:opacity .55s;transform-origin:50% 34%}
-.edition-img.is-on{opacity:1}
-figcaption{margin-top:1.12rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;min-height:50px}
-.card-meta{display:flex;align-items:baseline;gap:.85rem;min-width:0}.folio-num{white-space:nowrap;font:italic 1.12rem var(--serif);color:var(--gold)}
-#card-link{font:500 clamp(1.02rem,1.65vw,1.48rem)/1.22 var(--serif);text-decoration:none}#card-link:hover{text-decoration:underline}
-.controls{display:flex;gap:.35rem}.controls button{position:relative;border:0;border-radius:50%;background:transparent;width:44px;height:44px;font-size:1.2rem}.controls button:hover{background:#ffffff17}
-.controls button::after{content:"";position:absolute;width:9px;height:9px;border:solid var(--cream);border-width:1px 1px 0 0;left:16px;top:17px;transform:rotate(45deg)}
-.controls button:first-child::after{transform:rotate(-135deg);left:19px}
-.progress{position:absolute;inset:auto var(--pad) .7rem;height:1px;background:#ffffff28}
-.progress::after{display:block;height:1px;width:calc(6% + 94% * var(--reveal));content:"";background:var(--gold)}
-.program{background:var(--cream);padding:clamp(3rem,7vw,7.7rem) var(--pad);display:grid;grid-template-columns:minmax(200px,.78fr) minmax(0,1.85fr);gap:clamp(2rem,6vw,7rem);max-width:1800px;margin:auto}.program .label{color:#685c44;margin:0 0 1rem}
-h2{font:400 clamp(3.2rem,5.2vw,6.2rem)/1.04 var(--serif);letter-spacing:-.075em;margin:0 0 1.4rem}.program h2 em{display:block;font-weight:400}
-#week-label{display:block;margin-bottom:.7rem;color:var(--muted);font-size:.94rem}
-.text-link,.meet-link{font-size:.91rem;text-decoration-thickness:1px}.meet{border-top:1px solid #8a8b7e}.meet:last-child{border-bottom:1px solid #8a8b7e}
-.meet-summary{display:grid;grid-template-columns:minmax(120px,.95fr) minmax(100px,1.3fr) minmax(75px,.8fr) 34px;align-items:center;gap:1rem;cursor:pointer;padding:1.48rem 0;list-style:none}
-.meet-summary::-webkit-details-marker{display:none}.meet-day,.meet-time{display:block}.meet-day{font-size:.95rem}.meet-time{font-size:.86rem;color:var(--muted);margin-top:.3rem;font-variant-numeric:tabular-nums}
-.meet-name{font:500 clamp(1.6rem,2.5vw,3rem)/1.2 var(--serif);letter-spacing:-.055em}
-.meet-status{font-size:.83rem;color:#50564d}.meet-toggle{height:33px;width:33px;border:1px solid #a7a797;border-radius:50%;display:grid;place-items:center}
-.meet-toggle::after{content:"+"}.meet[open] .meet-toggle::after{content:"−"}.meet-summary:hover .meet-toggle{background:var(--jade);color:white}
-.meet-body{padding:0 0 1.5rem}.meet-facts{margin:0 0 1.2rem;display:flex;gap:1.15rem 2rem;flex-wrap:wrap}
-.meet-facts dt{font-size:.84rem;color:var(--muted)}.meet-facts dd{margin:0;font-size:.96rem}.meet-retry{background:transparent;color:var(--ink);border:1px solid;padding:.5rem}
-.club{padding:clamp(2.6rem,5vw,6rem) var(--pad);background:#e6dfd0;display:flex;align-items:center;justify-content:space-between;gap:2rem}.club h2{font-size:clamp(2.3rem,4vw,4.3rem);margin:0 0 .65rem}.club p{margin:0;max-width:47ch}
-.club-links{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}.join{background:var(--jade);color:var(--cream);padding:.9rem 1.3rem;text-decoration:none}.join:hover{background:#27473d}
-.end{padding-block:1.4rem;background:var(--jade);color:var(--cream)}.end>span{font:italic 1.7rem var(--serif);letter-spacing:-.07em}
-@media(min-width:1650px){.stage-inner{grid-template-columns:1fr 1.2fr}.artfolio{justify-self:center}}
-@media(max-width:980px){.stage-inner{gap:1.2rem}.program{grid-template-columns:1fr;gap:1.7rem}.program-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem}.program h2 em{display:inline}.program h2{margin-bottom:0}.program .label{margin-bottom:.4rem}.program-head>div:last-child{text-align:right}}
-@media(max-width:680px){:root{--head:56px}.mast{padding-inline:18px}.signature{gap:.5rem}.signature b{font-size:1.1rem}.monogram{width:27px;height:30px;font-size:20px}.navlinks{gap:.9rem}.navlinks a{font-size:.83rem}.navlinks .nav-decks{display:none}
- .exhibit{height:calc(clamp(535px,84svh,765px) + 108px);min-height:0}.stage{height:clamp(535px,84svh,765px);min-height:0}
- .stage-inner{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(16px,2.2svh,24px);padding:20px var(--pad) 24px}
- .edition{padding:0}.edition .label{margin:0 0 .75rem;font-size:.71rem}.edition .label::before{width:22px}
- h1{font-size:clamp(4.4rem,18vw,7.8rem);line-height:.94;margin:0 0 .6rem;letter-spacing:-.085em}h1 em{display:inline;padding-left:.14em;line-height:inherit}
- .edition-link{font-size:.86rem;gap:.6rem}.icon-round{width:27px;height:27px}.artfolio{width:min(100%,calc((84svh - 218px) * 1.28));min-width:min(100%,260px);align-self:center}
- .art-window{aspect-ratio:1.28;outline-offset:3px}figcaption{margin-top:.55rem}.card-meta{gap:.6rem}.controls{gap:0}.controls button{width:42px}
- .program-head{display:block}.program-head>div:last-child{text-align:left;margin-top:.9rem}
- .meet-summary{grid-template-columns:1fr auto;gap:.35rem;padding:1.1rem 0}.meet-date,.meet-name,.meet-status{grid-column:1}.meet-toggle{grid-column:2;grid-row:1/4}.meet-day,.meet-time{display:inline}.meet-time{margin-left:.35rem}
- .club{align-items:start;flex-direction:column;gap:1.4rem}.club-links{gap:1rem}.end{flex-wrap:wrap}
+:root{--black:#080808;--white:#fcfcfa;--pad:clamp(24px,4.5vw,80px);--gutter:clamp(8px,1.05vw,18px);--nav-h:76px;--strip:36px;--sans:"Helvetica Neue",Arial,Helvetica,sans-serif;scroll-behavior:smooth;scroll-padding-top:1rem}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--white);font:1rem/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.25em}button,summary{cursor:pointer}button{font:inherit;color:inherit}.skip{position:fixed;top:-6rem;left:1rem;background:white;color:black;padding:.8rem;z-index:20}.skip:focus{top:1rem}:focus-visible{outline:3px solid #87bdff;outline-offset:4px}
+.mast{position:relative;z-index:6;background:var(--black);display:flex;align-items:center;gap:clamp(1.8rem,4.4vw,6rem);height:var(--nav-h);padding-inline:var(--pad)}
+.logo{display:inline-block;color:white;font-size:1.23rem;line-height:1;letter-spacing:.24em;font-weight:700;text-decoration:none;white-space:nowrap}
+.mast nav,.nav-actions,.footer nav{display:flex;align-items:center;gap:clamp(1rem,1.7vw,2rem)}.mast nav a,.footer nav a{font-size:.93rem;text-decoration:none}.mast nav a:hover,.footer nav a:hover{text-decoration:underline}
+.nav-actions{margin-left:auto}.button{background:var(--white);color:#080808;display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:12px 25px;border:1px solid var(--white);border-radius:0;text-decoration:none;text-transform:uppercase;letter-spacing:.065em;font-size:.8rem;line-height:1.35;font-weight:650;transition:background .2s,color .2s,border-color .2s}.button:hover{background:#d9d9d6;border-color:#d9d9d6}
+#menu-toggle{display:none;background:none;border:0;min-width:44px;min-height:44px;position:relative}#menu-toggle::before,#menu-toggle::after{content:"";position:absolute;left:9px;width:26px;height:1px;background:white;top:17px}#menu-toggle::after{top:25px}#menu-toggle[aria-expanded="true"]::before{transform:translateY(4px) rotate(45deg)}#menu-toggle[aria-expanded="true"]::after{transform:translateY(-4px) rotate(-45deg)}#mobile-menu{position:absolute;top:100%;inset-inline:0;background:var(--black);border-top:1px solid #4b4b4b;padding:1rem var(--pad);align-items:stretch}#mobile-menu[hidden]{display:none}#mobile-menu a{padding:.6rem 0;font-size:1.05rem}
+.week-strip{text-align:center;background:var(--white);color:#171717;min-height:var(--strip);display:grid;place-items:center;padding:.35rem var(--pad);font-size:.82rem;position:relative;z-index:4}.week-strip a{font-weight:600}
+.hero-pin{position:sticky;top:0;z-index:0;background:var(--black);padding:0 var(--gutter) var(--gutter)}
+.hero{position:relative;isolation:isolate;overflow:hidden;height:calc(100svh - var(--nav-h) - var(--strip) - var(--gutter));min-height:490px;max-height:1150px;background:#10243d}
+.wall{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2}.hero .wall{object-position:50% 23%}
+.hero::before,.art-scene::before,.club::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero::before{background:linear-gradient(90deg,rgba(2,8,16,.86) 0%,rgba(2,8,16,.65) 24%,rgba(2,8,16,.18) 54%,rgba(2,8,16,.03) 80%),linear-gradient(0deg,#0109134a,transparent 38%)}
+.hero-copy{padding:clamp(30px,5.25vh,82px) calc(var(--pad) - var(--gutter));max-width:760px}
+h1,h2,h3,p,figure{margin:0}h1,.display{font-weight:400;text-transform:uppercase;letter-spacing:-.053em;line-height:.94}
+h1{font-size:clamp(3.4rem,5.5vw,6.25rem);max-width:12ch}.hero-copy p{font-size:clamp(1.12rem,1.6vw,1.55rem);line-height:1.22;max-width:26ch;margin:1.6rem 0 2rem}
+.hero-foot{position:absolute;left:calc(var(--pad) - var(--gutter));bottom:1.5rem;color:#fff;font-size:.78rem;letter-spacing:.065em;text-transform:uppercase;text-shadow:0 1px 6px #000}
+.panel{position:relative;z-index:1;background:var(--black)}
+.program{padding:clamp(4.5rem,8vw,9rem) var(--pad);display:grid;grid-template-columns:.9fr 1.35fr;gap:clamp(2.5rem,6vw,8rem);align-items:start}
+.display{font-size:clamp(2.75rem,5.5vw,6.5rem)}.prog-head .display{margin:.65rem 0 1.5rem}.subhead{font-size:.9rem;color:#c3c4c6}.under{font-size:.92rem;text-decoration:underline;text-decoration-thickness:1px}.under:hover{text-decoration-thickness:2px}
+.meet{border-top:1px solid #858585}.meet:last-child{border-bottom:1px solid #858585}.meet-summary{display:grid;grid-template-columns:1fr auto;align-items:center;padding:1.3rem 0;gap:.44rem 1.4rem;list-style:none}.meet-summary::-webkit-details-marker{display:none}
+.meet-date{font-size:.93rem;display:flex;flex-wrap:wrap;gap:.6rem;color:#dfdfde}.meet-name{grid-column:1;font-size:clamp(1.65rem,3vw,3.5rem);font-weight:400;letter-spacing:-.045em;line-height:1.1}.meet-status{grid-column:1;color:#ccc;font-size:.85rem}.meet-toggle{grid-column:2;grid-row:1/4;align-self:center;border:1px solid #777;width:42px;height:42px;display:grid;place-items:center}
+.meet-toggle::after{content:"+";font-size:1.4rem;font-weight:300}.meet[open] .meet-toggle::after{content:"−"}.meet-summary:hover .meet-toggle{background:white;color:#141414}
+.meet-body{padding:0 0 1.4rem}.meet-facts{display:flex;gap:1rem 2rem;flex-wrap:wrap;margin:0 0 1rem}.meet-facts dt{font-size:.84rem;color:#bbb}.meet-facts dd{margin:0}.meet-link,.meet-retry{font-size:.92rem}.meet-retry{padding:.5rem .8rem;background:transparent;border:1px solid #aaa}.meet-message{margin-bottom:.8rem}
+.art-section{padding:0 var(--gutter) clamp(4rem,7vw,8rem)}.art-scene{background:#05123c;position:relative;isolation:isolate;min-height:clamp(330px,48vw,660px);display:flex;align-items:center;overflow:hidden}.art-scene .wall{width:70%;left:auto;right:0;object-position:50% 75%}.art-scene::before{background:linear-gradient(90deg,#05123c 28%,#05123cd9 40%,transparent 66%)}
+.art-copy{position:relative;margin:3rem calc(var(--pad) - var(--gutter));max-width:47%}.art-copy .display{margin-bottom:1.6rem}.art-copy .under{font-weight:550}
+.gallery{padding-top:2rem}.gallery-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 calc(var(--pad) - var(--gutter)) 1.2rem}
+.gallery-head h3{font-size:clamp(1.25rem,2.15vw,2.1rem);font-weight:400;letter-spacing:-.04em}
+.controls{display:flex;gap:.5rem}.controls button,.gallery-open{color:white;border:1px solid #757575;background:#080808;min-width:42px;min-height:42px;font:inherit}.controls button:hover,.gallery-open:hover{color:black;background:white}.controls button:disabled{color:#777;border-color:#444;cursor:default;background:#111}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#777 #111;gap:1rem;padding:0 calc(var(--pad) - var(--gutter)) 1rem;scroll-padding-inline:calc(var(--pad) - var(--gutter))}
+.deck-card{position:relative;flex:0 0 clamp(290px,35vw,630px);scroll-snap-align:start;min-width:0}.deck-art{display:block;aspect-ratio:1.5;overflow:hidden;background:#101419}.deck-art img{width:100%;height:100%;object-fit:cover;transition:transform .45s}.deck-card:hover img{transform:scale(1.035)}
+.deck-card figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}.deck-card figcaption a{font-size:1.03rem;font-weight:550;text-decoration:none}.deck-card figcaption a:hover{text-decoration:underline}.gallery-open{font-size:.8rem;padding:0 .8rem}
+.viewer{background:#090909;color:white;border:1px solid #555;padding:0;width:min(850px,96vw);height:min(820px,91svh);max-height:100%;max-width:100%}.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.viewer::backdrop{background:#000e}.viewer img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;min-height:0}.viewer header,.viewer footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem}.viewer h2{font-size:1.15rem;font-weight:500}.viewer-close{background:none;color:white;border:1px solid #999;padding:.65rem .9rem}body:has(.viewer[open]){overflow:hidden}
+.club-wrap{padding:0 var(--gutter) var(--gutter)}.club{isolation:isolate;overflow:hidden;position:relative;min-height:clamp(390px,45vw,700px);background:#102049;display:flex;align-items:center}.club .wall{object-position:50% 68%}.club::before{background:linear-gradient(90deg,#030916c9,#0309166b 45%,transparent 75%)}.club-copy{padding:3rem calc(var(--pad) - var(--gutter))}.club-copy p{margin:1.2rem 0 1.7rem;max-width:32ch;font-size:1.1rem}
+.footer{position:relative;padding:2rem var(--pad);background:black;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}.footer nav{flex-wrap:wrap}
+@media(max-width:980px){:root{--nav-h:66px}.mast>.primary{display:none}#menu-toggle{display:block}#mobile-menu{display:flex;flex-direction:column;gap:0}.program{grid-template-columns:.8fr 1.2fr;gap:2.8rem}.mast{gap:1rem}.mast .button{min-height:42px}}
+@media(max-width:640px){:root{--pad:24px;--nav-h:60px;--strip:39px}.mast{padding-inline:16px;gap:.6rem}.logo{font-size:1.04rem}.nav-actions{gap:.35rem}.mast .button{min-height:37px;padding:.5rem .78rem;font-size:.69rem}.week-strip{padding-inline:16px;font-size:.75rem}
+.hero{min-height:495px;max-height:840px}.hero .wall{object-position:33% 42%}.hero::before{background:linear-gradient(180deg,#040b16cd 0%,#03081469 31%,transparent 58%,#03081480),linear-gradient(90deg,#03081450,transparent 85%)}.hero-copy{padding-top:1.6rem}.hero h1{font-size:clamp(2.9rem,10.8vw,4.2rem);max-width:12ch}.hero-copy p{max-width:20ch;font-size:1.05rem;margin:.9rem 0 1.25rem}.button{min-height:44px;padding:.7rem 1.05rem;font-size:.74rem}.hero-foot{bottom:1rem;font-size:.68rem}
+.program{display:block;padding-block:3.6rem}.prog-head{margin-bottom:1.8rem}.display{font-size:clamp(2.65rem,9.5vw,4.2rem)}.prog-head .display{margin:.4rem 0 1rem}.meet-summary{padding:1rem 0}
+.art-scene{min-height:440px;align-items:start}.art-scene .wall{width:100%;height:100%;object-position:50% 73%}.art-scene::before{background:linear-gradient(180deg,#020a21b8,transparent 62%)}.art-copy{max-width:90%;margin:1.85rem calc(var(--pad) - var(--gutter))}.art-copy .display{margin-bottom:.8rem}
+.deck-card{flex-basis:82%}.rail{gap:.65rem}.gallery-head{gap:.5rem}.gallery-head h3{font-size:1.22rem}.club{min-height:460px;align-items:start}.club .wall{object-position:70% center}.club::before{background:linear-gradient(180deg,#040917b3,transparent 82%)}.club-copy{padding-top:1.9rem}.club-copy p{font-size:1rem;max-width:24ch}.footer{align-items:flex-start;flex-direction:column}
 }
-@media(max-height:550px) and (min-width:681px){.exhibit{height:auto;min-height:0}.stage{position:relative;height:auto;min-height:0}.artfolio{max-width:390px}.stage-inner{padding-block:2rem}}
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.exhibit{height:auto;min-height:0}.stage{position:relative}.edition-img{transform:none}.progress{display:none}*,*::before,*::after{transition:none!important}}
-
-.open-print{position:absolute;right:12px;bottom:12px;z-index:1;background:#101914df;color:white;border:1px solid #cfbf9780;padding:.65rem .9rem;font-size:.82rem;letter-spacing:.02em}
-.open-print:hover{background:#102521}.artfolio:focus-within .open-print{opacity:1}
-@media(hover:hover){.open-print{opacity:0;transition:opacity .2s}.art-window:hover .open-print,.open-print:focus-visible{opacity:1}}
-.viewer{width:min(1100px,96vw);max-width:100%;height:min(910px,94dvh);max-height:100%;padding:0;border:1px solid #928577;background:#101815;color:#f4efe7}
-.viewer::backdrop{background:#080b09ed}.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.viewer-head,.viewer-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem clamp(.85rem,2vw,2rem)}
-.viewer-head{border-bottom:1px solid #ffffff26}.viewer h2{font:500 clamp(1.1rem,2.2vw,1.9rem)/1.25 var(--serif);letter-spacing:-.03em;margin:0}
-.viewer img{width:100%;height:100%;object-fit:contain;min-height:0;padding:.7rem}
-.viewer-close{font-size:.9rem;background:transparent;border:1px solid #8e918b;padding:.6rem .85rem}
-.viewer-foot{border-top:1px solid #ffffff26}.viewer-foot a{font-size:.92rem}
-body:has(.viewer[open]){overflow:hidden}
-</style>
-</head><body>
+@media(max-height:590px),(prefers-reduced-motion:reduce){.hero-pin{position:relative}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
 <a class="skip" href="#programme">Passer au programme</a>
-<header class="mast"><a class="signature" href="/" aria-label="Hamtaro Cup, accueil"><span class="monogram" aria-hidden="true">F</span><b>Hamtaro Cup</b></a><nav class="navlinks" aria-label="Navigation principale"><a href="#programme">Programme</a><a href="/archetypes" class="nav-decks">Archétypes</a><a href="#club">Le club</a></nav></header>
-<main>
-<section class="exhibit" data-slide="0" aria-label="Galerie Fun Row">
-<div class="stage"><div class="stage-inner">
-<div class="edition"><p class="label">Tournois Yu-Gi-Oh!</p><h1>Fun <em>Row</em></h1><a class="edition-link" href="#programme"><span class="icon-round" aria-hidden="true">↓</span> Tournois de la semaine</a></div>
-<figure class="artfolio"><div class="art-window">
-<img class="edition-img is-on" src="/static/archetype_artworks/f46a9ef1aaaf7613a0e60f65.jpg" alt="Dragon Blanc aux Yeux Bleus" fetchpriority="high">
-<img class="edition-img" src="/static/archetype_artworks/8df6deef32607add8fdf17ce.jpg" alt="" aria-hidden="true">
-<img class="edition-img" src="/static/archetype_artworks/d263e0bc7aa1daa32bc90647.jpg" alt="" aria-hidden="true">
-<button type="button" class="open-print" aria-haspopup="dialog">Agrandir</button>
-</div><figcaption><div class="card-meta" aria-live="polite" aria-atomic="true"><span class="folio-num" id="position">I / III</span><a id="card-link" href="/archetypes/blue-eyes">Dragon Blanc aux Yeux Bleus</a></div><div class="controls" role="group" aria-label="Parcourir les illustrations"><button id="prev" aria-label="Illustration précédente"></button><button id="next" aria-label="Illustration suivante"></button></div></figcaption></figure>
-</div><div class="progress" aria-hidden="true"></div></div>
-</section>
-<section class="program" id="programme" aria-labelledby="weekly-title"><div class="program-head"><div><p class="label">Hamtaro Cup</p><h2 id="weekly-title">Cette <em>semaine</em></h2></div><div><span id="week-label"></span><a class="text-link" href="/tournaments">Tout le calendrier</a></div></div><div id="events"><a href="/tournaments">Consulter le calendrier</a></div></section>
-<section class="club" id="club" aria-labelledby="club-title"><div><h2 id="club-title">Jouer avec Fun Row</h2><p>Les inscriptions se font sur Discord. Ouvre <strong>/hamtaro</strong> et choisis ton tournoi.</p></div><div class="club-links"><a class="join" href="https://discord.gg/ZGUhg8yTZC">Rejoindre le serveur</a><a class="text-link" href="/guide">Guide des joueurs</a></div></section>
-</main><footer class="end"><span>Fun Row</span><nav class="navlinks" aria-label="Liens du club"><a href="/matches">Matchs</a><a href="/formats">Formats</a><a href="/archetypes">Archétypes</a></nav></footer>
-<dialog class="viewer" aria-labelledby="viewer-title">
-<div class="viewer-head"><h2 id="viewer-title" aria-live="polite">Dragon Blanc aux Yeux Bleus</h2><button class="viewer-close" autofocus>Fermer</button></div>
-<img id="viewer-image" alt="">
-<div class="viewer-foot"><a id="viewer-link" href="/archetypes/blue-eyes">Voir l’archétype</a><div class="controls"><button aria-label="Œuvre précédente" id="viewer-prev"></button><button aria-label="Œuvre suivante" id="viewer-next"></button></div></div></dialog>
+<header class="mast"><a class="logo" href="/" aria-label="Fun Row, accueil">FUN ROW</a><nav class="primary" aria-label="Navigation principale"><a href="#programme">Programme</a><a href="/matches">Matchs</a><a href="/formats">Formats</a><a href="#archetypes">Archétypes</a><a href="/guide">Guide</a></nav>
+<div class="nav-actions"><a class="button" href="https://discord.gg/ZGUhg8yTZC">Rejoindre Discord</a><button id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu"></button></div>
+<nav id="mobile-menu" aria-label="Menu mobile" hidden><a href="#programme">Programme</a><a href="/matches">Matchs</a><a href="/formats">Formats</a><a href="#archetypes">Archétypes</a><a href="/guide">Guide des joueurs</a></nav></header>
+<div class="week-strip"><span id="strip-content">Hamtaro Cup · <a href="/tournaments">Calendrier des tournois</a></span></div>
+<main><section class="hero-pin" aria-labelledby="page-title"><div class="hero"><img class="wall" src="/static/funrow-club/dragon.webp" alt="" fetchpriority="high"><div class="hero-copy"><h1 id="page-title">Les tournois<br>de Fun Row.</h1><p>Yu-Gi-Oh! en tournoi, le samedi et le dimanche.</p><a class="button" href="#programme">Voir le programme</a></div><span class="hero-foot">Hamtaro Cup</span></div></section>
+<section class="panel program" id="programme" aria-labelledby="program-title"><div class="prog-head"><p class="subhead" id="week-label">Hamtaro Cup</p><h2 class="display" id="program-title">Cette<br>semaine.</h2><a class="under" href="/tournaments">Calendrier complet</a></div><div id="events"><a href="/tournaments">Consulter le calendrier</a></div></section>
+<section class="panel art-section" id="archetypes" aria-labelledby="art-title"><div class="art-scene"><img class="wall" src="/static/funrow-club/stars.webp" alt="" loading="lazy"><div class="art-copy"><h2 class="display" id="art-title">Les<br>archétypes.</h2><a class="under" href="/archetypes">Explorer les decks de Fun Row</a></div></div>
+<div class="gallery"><div class="gallery-head"><h3>Cartes à découvrir</h3><div class="controls"><button id="rail-prev" aria-label="Faire défiler vers la carte précédente">←</button><button id="rail-next" aria-label="Faire défiler vers la carte suivante">→</button></div></div>
+<div class="rail" id="rail" role="region" aria-label="Galerie des cartes" tabindex="0">
+<figure class="deck-card"><a class="deck-art" href="/archetypes/blue-eyes"><img src="/static/archetype_artworks/f46a9ef1aaaf7613a0e60f65.jpg" loading="lazy" alt="Dragon Blanc aux Yeux Bleus" style="object-position:50% 27%"></a><figcaption><a href="/archetypes/blue-eyes">Dragon Blanc aux Yeux Bleus</a><button class="gallery-open" aria-label="Agrandir : Dragon Blanc aux Yeux Bleus">Agrandir</button></figcaption></figure>
+<figure class="deck-card"><a class="deck-art" href="/archetypes/rose-noir"><img src="/static/archetype_artworks/8df6deef32607add8fdf17ce.jpg" loading="lazy" alt="Dragon Rose Noire" style="object-position:50% 45%"></a><figcaption><a href="/archetypes/rose-noir">Dragon Rose Noire</a><button class="gallery-open" aria-label="Agrandir : Dragon Rose Noire">Agrandir</button></figcaption></figure>
+<figure class="deck-card"><a class="deck-art" href="/archetypes/d-d-d"><img src="/static/archetype_artworks/d263e0bc7aa1daa32bc90647.jpg" loading="lazy" alt="D/D/D Roi Planificateur Deus Machinex" style="object-position:50% 20%"></a><figcaption><a href="/archetypes/d-d-d">D/D/D Roi Planificateur Deus Machinex</a><button class="gallery-open" aria-label="Agrandir : D/D/D Roi Planificateur Deus Machinex">Agrandir</button></figcaption></figure>
+</div></div></section>
+<section class="panel club-wrap" id="club" aria-labelledby="club-title"><div class="club"><img class="wall" src="/static/funrow-club/sea.webp" alt="" loading="lazy"><div class="club-copy"><h2 class="display" id="club-title">Jouer avec<br>Fun Row.</h2><p>Sur notre Discord, ouvre <strong>/hamtaro</strong> pour t’inscrire au prochain tournoi.</p><a class="button" href="https://discord.gg/ZGUhg8yTZC">Rejoindre le club</a></div></div></section></main>
+<footer class="footer"><a href="/" class="logo">FUN ROW</a><nav aria-label="Liens du club"><a href="/tournaments">Calendrier</a><a href="/matches">Matchs</a><a href="/participants">Participants</a><a href="/equipes">Équipes</a><a href="/guide">Guide</a></nav></footer>
+<dialog class="viewer" aria-labelledby="viewer-name"><header><h2 id="viewer-name">Illustration</h2><button class="viewer-close" autofocus>Fermer</button></header><img id="viewer-img" alt=""><footer><a id="viewer-link" href="/archetypes">Voir l’archétype</a><div class="controls"><button id="viewer-prev" aria-label="Illustration précédente">←</button><button id="viewer-next" aria-label="Illustration suivante">→</button></div></footer></dialog>
 <script>
-const exhibit = document.querySelector('.exhibit');
-const stage = document.querySelector('.stage');
-const windowArt = document.querySelector('.art-window');
-const images = Array.from(windowArt.querySelectorAll('img'));
-const cardLink = document.getElementById('card-link');
-const slides = [
- ['Dragon Blanc aux Yeux Bleus','blue-eyes','I'],
- ['Dragon Rose Noire','rose-noir','II'],
- ['D/D/D Roi Planificateur Deus Machinex','d-d-d','III']
-];
-const viewer = document.querySelector('.viewer');
-const viewerImage = document.getElementById('viewer-image');
-function updateViewer() {
-  viewerImage.src = images[current].src;
-  viewerImage.alt = slides[current][0];
-  document.getElementById('viewer-title').textContent = slides[current][0];
-  document.getElementById('viewer-link').href = cardLink.href;
+const menuButton=document.getElementById('menu-toggle');
+const menu=document.getElementById('mobile-menu');
+function showMenu(open){
+  menu.hidden=!open;
+  menuButton.setAttribute('aria-expanded',String(open));
+  menuButton.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
 }
-document.querySelector('.open-print').addEventListener('click', () => {
-  updateViewer();
-  viewer.showModal();
-});
-viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
-document.getElementById('viewer-prev').addEventListener('click', () => changeSlide(-1));
-document.getElementById('viewer-next').addEventListener('click', () => changeSlide(1));
-viewer.addEventListener('keydown', e => {
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  e.preventDefault();
-  changeSlide(e.key === 'ArrowRight' ? 1 : -1);
-});
-let current = 0;
-function changeSlide(step) {
-  current = (current + step + slides.length) % slides.length;
-  const [name, slug, number] = slides[current];
-  exhibit.dataset.slide = String(current);
-  images.forEach((image, index) => {
-    image.classList.toggle('is-on', index === current);
-    image.alt = index === current ? name : '';
-    image.setAttribute('aria-hidden', String(index !== current));
-  });
-  cardLink.textContent = name;
-  cardLink.href = '/archetypes/' + slug;
-  if (viewer.open) updateViewer();
-  document.getElementById('position').textContent = number + ' / III';
+menuButton.addEventListener('click',()=>showMenu(menu.hidden));
+document.addEventListener('click',e=>{if(!menu.hidden && (!menu.contains(e.target) && !menuButton.contains(e.target) || e.target.closest('#mobile-menu a')))showMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && !menu.hidden){showMenu(false);menuButton.focus()}});
+matchMedia('(min-width:981px)').addEventListener('change',e=>{if(e.matches)showMenu(false)});
+
+const rail=document.getElementById('rail');
+const cards=[...rail.querySelectorAll('.deck-card')];
+const back=document.getElementById('rail-prev');
+const forward=document.getElementById('rail-next');
+function syncRail(){
+  back.disabled=rail.scrollLeft<2;
+  forward.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
 }
-document.getElementById('next').addEventListener('click', () => changeSlide(1));
-document.getElementById('prev').addEventListener('click', () => changeSlide(-1));
-document.querySelector('.controls').addEventListener('keydown', event => {
-  if (!['ArrowRight','ArrowLeft'].includes(event.key)) return;
-  event.preventDefault();
-  changeSlide(event.key === 'ArrowRight' ? 1 : -1);
-});
-let start;
-windowArt.addEventListener('pointerdown', e => {
-  if (!e.isPrimary || e.pointerType === 'mouse' || e.target.closest('button')) return;
-  start = {x:e.clientX, y:e.clientY, id:e.pointerId};
-  windowArt.setPointerCapture(e.pointerId);
-});
-windowArt.addEventListener('pointercancel', () => { start = null; });
-windowArt.addEventListener('pointerup', e => {
-  if (!start || start.id !== e.pointerId) return;
-  const dx = e.clientX - start.x;
-  if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(e.clientY-start.y)*1.4) changeSlide(dx < 0 ? 1 : -1);
-  start = null;
-});
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let frame = 0;
-function draw() {
-  frame = 0;
-  const travel = exhibit.offsetHeight - stage.offsetHeight;
-  const value = motion.matches || travel <= 0 ? 1 : Math.max(0, Math.min(1, -exhibit.getBoundingClientRect().top / travel));
-  exhibit.style.setProperty('--reveal', value.toFixed(4));
+function moveRail(step){
+  const stride=cards[1].offsetLeft-cards[0].offsetLeft;
+  rail.scrollBy({left:stride*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
-function requestDraw() { if (!frame) frame = requestAnimationFrame(draw); }
-addEventListener('scroll', requestDraw, {passive:true});
-addEventListener('resize', requestDraw);
-motion.addEventListener('change', requestDraw);
-draw();
+back.addEventListener('click',()=>moveRail(-1));
+forward.addEventListener('click',()=>moveRail(1));
+rail.addEventListener('keydown',e=>{
+  if(e.target!==rail || !['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();moveRail(e.key==='ArrowRight'?1:-1);
+});
+rail.addEventListener('scroll',syncRail,{passive:true});
+new ResizeObserver(syncRail).observe(rail);
+syncRail();
+
+const viewer=document.querySelector('.viewer');
+let active=0;
+function view(index){
+  active=(index+cards.length)%cards.length;
+  const card=cards[active],image=card.querySelector('img');
+  document.getElementById('viewer-img').src=image.src;
+  document.getElementById('viewer-img').alt=image.alt;
+  document.getElementById('viewer-name').textContent=image.alt;
+  document.getElementById('viewer-link').href=card.querySelector('a').href;
+}
+cards.forEach((card,i)=>card.querySelector('button').addEventListener('click',()=>{view(i);viewer.showModal()}));
+document.querySelector('.viewer-close').addEventListener('click',()=>viewer.close());
+document.getElementById('viewer-prev').addEventListener('click',()=>view(active-1));
+document.getElementById('viewer-next').addEventListener('click',()=>view(active+1));
+viewer.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();view(active+(e.key==='ArrowRight'?1:-1))}});
 </script>
 <script>
 (() => {
@@ -248,6 +184,13 @@ draw();
       const cards = Array.from(grid.querySelectorAll('.cup-event'));
       if (cards.length) {
         container.replaceChildren(...cards.map(createMeet));
+        const featured = cards.find(card => /inscriptions ouvertes/i.test(read(card, '.cup-badge')));
+        if (featured) {
+          const announcement = document.getElementById('strip-content');
+          const link = element('a', '', read(featured,'h3') + ' · ' + read(featured,'.cup-event-top span'));
+          link.href = '#programme';
+          announcement.replaceChildren(document.createTextNode('Inscriptions ouvertes : '), link);
+        }
       } else if (grid.querySelector('.cup-empty')) {
         const empty = element('p', 'meet-message', 'Aucun tournoi prévu cette semaine.');
         container.replaceChildren(empty);
@@ -280,5 +223,5 @@ draw();
   }
   loadWeek();
 })();
-</script>
-</body></html>
+
+</script></body></html>
