@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Espace decks · Fun Row{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="/static/funrow-portals.css?v=1">{% endblock %}
+{% block content %}
+<article class="fr-hub fr-hub-decks">
+    <header class="fr-hub-cover">
+        <img src="/static/funrow-artworks/world-legacy.webp" alt="" fetchpriority="high">
+        <div class="fr-hub-intro">
+            <h1>Espace decks.</h1>
+            <form action="/archetypes" method="get" class="fr-hub-search" role="search">
+                <label for="hub-deck-name">Rechercher un archétype</label>
+                <div>
+                    <input type="search" name="q" id="hub-deck-name" placeholder="Ex. Calice du Monde">
+                    <button class="fr-hub-button" type="submit">Rechercher</button>
+                </div>
+            </form>
+            <a class="fr-hub-link" href="/archetypes">Tous les archétypes</a>
+        </div>
+    </header>
+    <section class="fr-hub-directory" aria-labelledby="deck-tools">
+        <h2 id="deck-tools">Préparer son deck</h2>
+        <div class="fr-hub-routes">
+            <a href="/deck-builder"><strong>Générateur de decks</strong><span>Construire une liste à partir d’un archétype</span></a>
+            <a href="/banlists"><strong>Banlists</strong><span>Consulter les restrictions de cartes</span></a>
+            <a href="/formats"><strong>Formats</strong><span>Lire les règles de la rencontre</span></a>
+            <a href="/decks"><strong>Statistiques</strong><span>Comparer les performances en tournoi</span></a>
+        </div>
+    </section>
+</article>
+{% endblock %}

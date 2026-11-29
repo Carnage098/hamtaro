@@ -241,6 +241,8 @@ class PublicWebsiteCog(commands.Cog):
             "/participants",
             self.participants_page,
         )
+        application.router.add_get("/club", self.club_page)
+        application.router.add_get("/espace-decks", self.deck_hub_page)
         application.router.add_get("/guide", self.guide_page)
         application.router.add_get("/results", self.results_page)
         application.router.add_get("/archives", self.archives_page)
@@ -1017,40 +1019,28 @@ class PublicWebsiteCog(commands.Cog):
             if self._status(item.get("status")) in FINISHED_STATUSES
         ]
 
-        featured_tournaments = (
-            open_tournaments
-            + current_tournaments
-        )[:6]
-
-        if not featured_tournaments:
-            featured_tournaments = archived_tournaments[:3]
-
-        recent_results = await self.service.list_recent_results(
-            limit=6
-        )
-
-        command_catalog = self._build_command_catalog()
-        command_count = sum(
-            len(commands)
-            for commands in command_catalog.values()
-        )
-
         home_stats = {
             "open": len(open_tournaments),
             "active": len(current_tournaments),
             "archived": len(archived_tournaments),
-            "commands": command_count,
         }
 
         return self.render(
             "home.html",
             request=request,
-            featured_tournaments=featured_tournaments,
-            recent_results=recent_results,
             home_stats=home_stats,
             weekly_program=weekly_schedule(tournaments),
             current_tournaments=current_tournaments,
         )
+
+    async def club_page(self, request: web.Request) -> web.Response:
+        tournaments = await self.service.list_tournaments(limit=200, include_cancelled=True)
+        return self.render(
+            "club.html", request=request, weekly_program=weekly_schedule(tournaments),
+        )
+
+    async def deck_hub_page(self, request: web.Request) -> web.Response:
+        return self.render("deck_hub.html", request=request)
 
     async def index_page(
         self,

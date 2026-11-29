@@ -2,15 +2,11 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-    <meta
-        name="description"
-        content="Tournois, brackets, profils, trophées et banlists officielles Hamtaro."
-    >
-    <title>{% block title %}Hamtaro Tournaments{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#112636">
+    <meta name="description" content="Retrouve les tournois Yu-Gi-Oh! de Fun Row, les matchs, les classements et les decks de la Hamtaro Cup.">
+    <title>{% block title %}Fun Row · Hamtaro Cup{% endblock %}</title>
+    {% if request.path != '/' %}
     <link rel="stylesheet" href="/static/style.css?v=20260912-schedule-2">
     <link rel="stylesheet" href="/static/banlists.css?v=20260806-1">
     <link rel="stylesheet" href="/static/guide.css?v=20260806-1">
@@ -26,84 +22,89 @@
     <script src="/static/deck_builder.js?v=20260817-v90" defer></script>
     <link rel="stylesheet" href="/static/refonte.css?v=20261116-2">
     <link rel="stylesheet" href="/static/hamtaro-interface.css?v=3">
+    {% endif %}
+    <link rel="stylesheet" href="/static/funrow-shell.css?v=1">
+    <script src="/static/funrow-shell.js?v=1" defer></script>
+    {% if request.path != '/' %}<link rel="stylesheet" href="/static/funrow-pages.css?v=1">{% endif %}
+    {% block head_extra %}{% endblock %}
 </head>
-<body>
-    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
-    <section class="owner-banner" aria-label="Jjetgames">
-        <a
-            class="owner-banner-image-link"
-            href="{{ social_links.youtube }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ouvrir la chaîne YouTube Jjetgames"
-        >
-            <img
-                class="owner-banner-image"
-                src="/static/jjetgames-banner.png"
-                alt="Bannière officielle Jjetgames"
-            >
+<body data-page="{{ request.path.strip('/').split('/')[0] or 'home' }}">
+    {% macro navlink(path, label, include_children=true) -%}
+    <a href="{{ path }}"{% if request.path == path or (include_children and request.path.startswith(path + '/')) %} aria-current="page"{% endif %}>{{ label }}</a>
+    {%- endmacro %}
+    <a class="fr-skip" href="#main-content">Aller au contenu</a>
+    <header class="fr-mast">
+        <a class="fr-brand" href="/" aria-label="Fun Row · Hamtaro Cup, accueil">
+            {% if bot_avatar_url %}<img src="{{ bot_avatar_url }}" alt="" width="36" height="36">{% endif %}
+            <span>FUN ROW</span>
         </a>
-    </section>
-    <header class="site-header">
-        <a class="brand" href="/" aria-label="Hamtaro, accueil">
-            <span class="brand-mark brand-avatar">
-                {% if bot_avatar_url %}
-                <img
-                    src="{{ bot_avatar_url }}"
-                    alt="Photo de profil Discord de Hamtaro"
-                    width="44"
-                    height="44"
-                >
-                {% else %}
-                <span aria-hidden="true">H</span>
-                {% endif %}
-            </span>
-            <span>
-                <strong>HAMTARO</strong>
-                <small>TOURNAMENTS</small>
-            </span>
-        </a>
-        <button class="site-mobile-menu-button" type="button" aria-expanded="false" aria-controls="hamtaro-site-navigation" aria-label="Ouvrir le menu" data-mobile-menu-toggle>Menu</button>
-        <nav class="main-navigation" id="hamtaro-site-navigation" data-mobile-navigation-links aria-label="Navigation principale">
-            <a href="/"{% if request.path == '/' %} aria-current="page"{% endif %}>Accueil</a>
-            <a href="/tournaments"{% if request.path.startswith('/tournaments') %} aria-current="page"{% endif %}>Tournois & planning</a>
-            <a href="/matches"{% if request.path == '/matches' %} aria-current="page"{% endif %}>Matchs</a>
-            <a href="/formats"{% if request.path.startswith('/formats') %} aria-current="page"{% endif %}>Formats</a>
-            <details class="nav-group">
+        <nav class="fr-nav" id="funrow-navigation" aria-label="Navigation principale">
+            {{ navlink('/', 'Accueil', false) }}
+            {{ navlink('/tournaments', 'Tournois & planning') }}
+            {{ navlink('/matches', 'Matchs') }}
+            {{ navlink('/formats', 'Formats') }}
+            <details class="fr-group" name="funrow-nav">
                 <summary>Communauté</summary>
-                <div class="nav-dropdown">
-                    <a href="/profiles"{% if request.path == '/profiles' or request.path.startswith('/profiles/') %} aria-current="page"{% endif %}>Profils</a>
-                    <a href="/participants"{% if request.path == '/participants' or request.path.startswith('/participants/') %} aria-current="page"{% endif %}>Participants</a>
-                    <a href="/equipes"{% if request.path == '/equipes' or request.path.startswith('/equipes/') %} aria-current="page"{% endif %}>Équipes</a>
-                    <a href="/competitive"{% if request.path == '/competitive' %} aria-current="page"{% endif %}>Classements</a>
-                    <a href="/competitive/seasons"{% if request.path == '/competitive/seasons' or request.path.startswith('/competitive/seasons/') %} aria-current="page"{% endif %}>Saisons</a>
-                    <a href="/results"{% if request.path == '/results' or request.path.startswith('/results/') %} aria-current="page"{% endif %}>Résultats</a>
-                    <a href="/trophies"{% if request.path == '/trophies' or request.path.startswith('/trophies/') %} aria-current="page"{% endif %}>Trophées</a>
-                    <a href="/archives"{% if request.path == '/archives' or request.path.startswith('/archives/') %} aria-current="page"{% endif %}>Archives</a>
+                <div class="fr-dropdown">
+                    {{ navlink('/club', 'Le club') }}
+                    {{ navlink('/profiles', 'Profils') }}
+                    {{ navlink('/participants', 'Participants') }}
+                    {{ navlink('/equipes', 'Équipes') }}
+                    {{ navlink('/competitive', 'Classements', false) }}
+                    {{ navlink('/competitive/seasons', 'Saisons') }}
+                    {{ navlink('/results', 'Résultats') }}
+                    {{ navlink('/trophies', 'Trophées') }}
+                    {{ navlink('/archives', 'Archives') }}
                 </div>
             </details>
-            <details class="nav-group">
+            <details class="fr-group" name="funrow-nav">
                 <summary>Decks</summary>
-                <div class="nav-dropdown">
-                    <a href="/decks"{% if request.path == '/decks' or request.path.startswith('/decks/') %} aria-current="page"{% endif %}>Statistiques des decks</a>
-                    <a href="/deck-builder"{% if request.path == '/deck-builder' or request.path.startswith('/deck-builder/') %} aria-current="page"{% endif %}>Générateur de decks</a>
-                    <a href="/archetypes"{% if request.path == '/archetypes' or request.path.startswith('/archetypes/') %} aria-current="page"{% endif %}>Archétypes</a>
-                    <a href="/banlists"{% if request.path == '/banlists' or request.path.startswith('/banlists/') %} aria-current="page"{% endif %}>Banlists</a>
+                <div class="fr-dropdown">
+                    {{ navlink('/espace-decks', 'Espace decks') }}
+                    {{ navlink('/decks', 'Statistiques des decks') }}
+                    {{ navlink('/deck-builder', 'Générateur de decks') }}
+                    {{ navlink('/archetypes', 'Archétypes') }}
+                    {{ navlink('/banlists', 'Banlists') }}
                 </div>
             </details>
-            <a href="/guide"{% if request.path == '/guide' or request.path.startswith('/guide/') %} aria-current="page"{% endif %}>Guide</a>
-            <a href="/search"{% if request.path == '/search' or request.path.startswith('/search/') %} aria-current="page"{% endif %}>Recherche</a>
-            <a class="nav-discord" href="{{ social_links.discord }}" target="_blank" rel="noopener noreferrer">Rejoindre Discord ↗</a>
+            {{ navlink('/guide', 'Guide') }}
+            {{ navlink('/search', 'Recherche') }}
         </nav>
+        <div class="fr-actions">
+            <a class="fr-discord" href="{{ social_links.discord }}" target="_blank" rel="noopener noreferrer">Rejoindre Discord</a>
+            <button class="fr-menu-button" type="button" aria-expanded="false" aria-controls="funrow-navigation" aria-label="Ouvrir le menu">
+                <span aria-hidden="true"></span>
+            </button>
+        </div>
     </header>
     <main class="page-shell" id="main-content" tabindex="-1">
         {% block content %}{% endblock %}
     </main>
-
-    <footer class="site-footer">
-        <p><strong>HAMTARO CUP</strong> · Fun Row</p>
-        <a href="{{ social_links.youtube }}" target="_blank" rel="noopener noreferrer">Jjetgames</a>
+    <footer class="fr-footer">
+        <picture class="fr-footer-art">
+            <source media="(max-width:640px)" srcset="/static/funrow-artworks/sky-striker-mobile.webp">
+            <img src="/static/funrow-artworks/sky-striker.webp" width="1600" height="1100" alt="" decoding="async" loading="lazy">
+        </picture>
+        <a class="fr-brand" href="/" aria-label="Fun Row, accueil">FUN ROW</a>
+        <nav class="fr-footer-nav" aria-label="Liens du club">
+            {{ navlink('/club', 'Le club') }}
+            {{ navlink('/tournaments', 'Calendrier') }}
+            {{ navlink('/matches', 'Matchs') }}
+            {{ navlink('/espace-decks', 'Espace decks') }}
+            {{ navlink('/guide', 'Guide') }}
+        </nav>
+        <a class="fr-owner" href="{{ social_links.youtube }}" target="_blank" rel="noopener noreferrer">
+            <img src="/static/jjetgames-banner.png" width="116" height="32" alt="" loading="lazy">
+            La chaîne de Jjetgames
+        </a>
+        <details class="fr-credits">
+            <summary>Sources des illustrations</summary>
+            <ul>
+                <li><a href="https://www.konami.com/yugioh/worldchampionship/2025/en/">Exodia et le Puzzle du Millénium · World Championship 2025</a></li>
+                <li><a href="https://www.spriters-resource.com/pc_computer/yugiohmasterduel/asset/169059/">L’Héritage du Monde et le Calice du Monde · Yu-Gi-Oh! Master Duel</a></li>
+                <li><a href="https://www.konami.com/yugioh/thechronicles/en/">Raye et Roze · Yu-Gi-Oh! Card Game The Chronicles</a></li>
+            </ul>
+        </details>
     </footer>
-
 </body>
 </html>

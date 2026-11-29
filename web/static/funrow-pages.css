@@ -1,0 +1,211 @@
+/* Public sections. Personal artwork on deck, team and trophy detail pages stays in its own image element. */
+body[data-page] .page-shell {
+    --fr-art: url("/static/funrow-artworks/sky-striker.webp");
+    --fr-art-position: 64% 24%;
+    --fr-stage: #152732;
+    --fr-panel: #1b303b;
+    --fr-rule: #52636a;
+    --fr-accent: #c3e8f1;
+    --fr-ink: #112636;
+    --fr-ivory: #eee8db;
+    --fr-hero-type: #fcfaf5;
+    --hx-accent: var(--fr-accent);
+    --hx-accent-strong: var(--fr-accent);
+    --hx-radius: 6px;
+    --hx-radius-small: 4px;
+    --hx-surface: var(--fr-panel);
+    --hx-border: var(--fr-rule);
+    --hx-shadow: none;
+    --hx-muted: #cad5d9;
+}
+
+body:is([data-page="tournaments"], [data-page="results"], [data-page="archives"], [data-page="trophies"]) .page-shell {
+    --fr-art: url("/static/funrow-artworks/exodia.webp");
+    --fr-art-position: 58% 42%;
+    --fr-accent: #ecd4a2;
+}
+body:is([data-page="archetypes"], [data-page="decks"], [data-page="deck-builder"], [data-page="formats"], [data-page="banlists"]) .page-shell {
+    --fr-art: url("/static/funrow-artworks/world-legacy.webp");
+    --fr-art-position: 68% 40%;
+    --fr-stage: #281d2c;
+    --fr-panel: #352936;
+    --fr-rule: #74626c;
+    --fr-accent: #eac0a9;
+}
+body:is([data-page="participants"], [data-page="equipes"], [data-page="profiles"], [data-page="competitive"]) .page-shell {
+    --fr-art: url("/static/funrow-artworks/world-chalice.webp");
+    --fr-art-position: 57% 28%;
+}
+body[data-page="matches"] .page-shell {
+    --fr-art: url("/static/funrow-club/dragon.webp");
+    --fr-art-position: 65% 19%;
+}
+
+body[data-page] .page-shell :is(.hero, .hx-hero, .competitive-hero, .format-hero, .teams-hero, .participants-hero, .db-hero, .guide-hero, .trophy-page-header, .tournament-hero) {
+    --fr-scrim: linear-gradient(90deg, rgb(8 18 27 / 96%), rgb(8 18 27 / 78%) 39%, rgb(8 18 27 / 20%) 78%);
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: clamp(196px, 18vw, 300px);
+    margin: clamp(16px, 2vw, 32px) 0 clamp(20px, 2.5vw, 36px);
+    padding: clamp(24px, 3.5vw, 58px);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: var(--fr-stage);
+    background-image: var(--fr-scrim), var(--fr-art);
+    background-size: cover;
+    background-position: center, var(--fr-art-position);
+    color: var(--fr-hero-type);
+    align-content: center;
+}
+body[data-page] .page-shell :is(.hx-hero, .db-hero)::after { content: none; }
+body[data-page] .page-shell :is(.hero, .hx-hero, .competitive-hero, .format-hero, .teams-hero, .participants-hero, .db-hero, .guide-hero, .trophy-page-header, .tournament-hero) h1 {
+    max-width: 20ch;
+    margin: 0;
+    color: var(--fr-hero-type);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(2.3rem, 4.8vw, 5.5rem);
+    font-weight: 450;
+    line-height: 1;
+    letter-spacing: -.055em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+}
+body[data-page] .page-shell :is(.hero, .hx-hero, .guide-hero, .db-hero, .participants-hero, .trophy-page-header) h1 + p {
+    margin: .85rem 0 0;
+    max-width: 52ch;
+    color: #f1f2ef;
+    opacity: 1;
+    line-height: 1.5;
+}
+body[data-page] .page-shell :is(.hero, .hx-hero, .teams-hero, .participants-hero, .trophy-page-header) :is(.hx-kicker, .teams-eyebrow, .trophy-kicker) {
+    color: var(--fr-accent);
+    opacity: 1;
+}
+body[data-page] .page-shell :is(.hx-hero-actions, .teams-session-card, .participants-definition, .trophy-collection-stats) {
+    align-self: end;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid #91a0a766;
+    border-radius: 4px;
+    background: #10222eea;
+    box-shadow: none;
+}
+body[data-page] .page-shell .hx-hero-actions:empty { display: none; }
+body[data-page] .page-shell :is(.hx-button, .teams-link-button, .db-primary-button, .archetype-toolbar button) {
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: var(--fr-accent);
+    color: var(--fr-ink);
+    box-shadow: none;
+    font-weight: 650;
+}
+body[data-page] .page-shell :is(.hx-button, .teams-link-button, .db-primary-button, .archetype-toolbar button):hover {
+    background: #f8f4eb;
+    color: #112636;
+}
+body[data-page] .page-shell :is(.hx-filter-panel, .participants-tools, .guide-toolbar, .db-search-panel, .banlist-toolbar, .archetype-toolbar, .profile-search-card) {
+    padding: clamp(16px, 2vw, 28px);
+    background: var(--fr-panel);
+    border: 1px solid var(--fr-rule);
+    border-radius: 4px;
+    box-shadow: none;
+}
+body[data-page] .page-shell :is(.hx-filter-panel, .participants-tools, .guide-toolbar, .db-search-panel, .banlist-toolbar, .archetype-toolbar, .profile-search-card, .hx-global-search-form) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select) {
+    min-width: 0;
+    color-scheme: dark;
+    background-color: #101f2b;
+    color: #f4f3f0;
+    border: 1px solid #718089;
+    border-radius: 3px;
+}
+body[data-page] .page-shell :is(.hx-panel, .hx-stat-card, .hx-match-card, .hx-deck-card, .participant-card, .guide-command-card, .format-card, .team-card, .archetype-card, .archetype-detail-hero, .archetype-detail-grid > *, .trophy-card-body) {
+    background-color: var(--fr-panel);
+    border-color: var(--fr-rule);
+    box-shadow: none;
+    border-radius: 5px;
+}
+body[data-page] .page-shell :is(.hx-stat-card, .hx-deck-card, .participant-card, .guide-command-card, .archetype-card, .archetype-detail-hero) {
+    background-image: none;
+}
+body[data-page] .page-shell :is(.archetype-grid, .participants-grid, .teams-grid, .format-grid, .trophy-gallery) {
+    gap: clamp(14px, 1.7vw, 24px);
+}
+body[data-page] .page-shell .archetype-card :is(.artwork-card-name, .archetype-stats span) {
+    color: #d6ced4;
+    opacity: 1;
+}
+body[data-page] .page-shell .archetype-actions a { color: var(--fr-accent); }
+body[data-page] .page-shell .archetype-toolbar label span { opacity: 1; }
+
+/* The weekly fixtures take the ivory treatment of the homepage. The detailed calendar below retains its status and format colours. */
+body[data-page="tournaments"] #cette-semaine {
+    margin-top: clamp(20px, 3vw, 40px);
+    padding: clamp(18px, 3vw, 38px);
+    background: var(--fr-ivory);
+    color: var(--fr-ink);
+    color-scheme: light;
+    --muted: #46545b;
+    --text: #112636;
+    --gold: #63512e;
+    --blue: #245969;
+}
+body[data-page="tournaments"] #cette-semaine .section-heading { margin-bottom: 18px; }
+body[data-page="tournaments"] #cette-semaine .cup-event {
+    padding: 1rem 0;
+    border: 0;
+    border-top: 2px solid var(--blue);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    box-shadow: none;
+}
+body[data-page="tournaments"] #cette-semaine .cup-event-classic { border-top-color: var(--gold); }
+body[data-page="tournaments"] #cette-semaine .cup-badge {
+    color: var(--text);
+    background: transparent;
+    border-color: #7b7e73;
+}
+body[data-page="tournaments"] #cette-semaine .cup-event-bottom { border-color: #94978d; }
+body[data-page="tournaments"] #cette-semaine :focus-visible { outline-color: #256877; }
+body[data-page="tournaments"] .page-shell .cup-anchor-nav { gap: .7rem 1.3rem; }
+body[data-page="tournaments"] .page-shell .cup-anchor-nav a {
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+
+@media (max-width: 760px) {
+    body[data-page] .page-shell :is(.hero, .hx-hero, .competitive-hero, .format-hero, .teams-hero, .participants-hero, .db-hero, .guide-hero, .trophy-page-header, .tournament-hero) {
+        --fr-scrim: linear-gradient(90deg, rgb(8 18 27 / 86%), rgb(8 18 27 / 66%) 54%, rgb(8 18 27 / 28%));
+        min-height: 174px;
+        padding: 22px 18px;
+    }
+    body[data-page] .page-shell :is(.hx-hero-split, .participants-hero, .teams-hero, .trophy-page-header, .tournament-hero) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+    body[data-page] .page-shell :is(.hx-hero-actions, .teams-session-card, .participants-definition, .trophy-collection-stats) {
+        justify-self: start;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+    }
+    body[data-page] .page-shell :is(.hx-filter-panel, .participants-tools, .guide-toolbar, .db-search-panel, .banlist-toolbar, .archetype-toolbar, .profile-search-card) {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    body[data-page="decks"] .page-shell .hx-layout-two-balanced {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body[data-page="decks"] .page-shell .hx-leader-list article > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}

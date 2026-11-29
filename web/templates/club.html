@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Le club · Fun Row{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="/static/funrow-portals.css?v=1">{% endblock %}
+{% block content %}
+<article class="fr-hub fr-hub-club">
+    <header class="fr-hub-cover">
+        <img src="/static/funrow-artworks/world-chalice.webp" alt="" fetchpriority="high">
+        <div class="fr-hub-intro">
+            <h1>Le club.</h1>
+            <p>On joue à Yu-Gi-Oh! le week-end sur le Discord de Fun Row. Pour ton premier tournoi, choisis une rencontre puis ouvre <code>/hamtaro</code> sur le serveur.</p>
+            <a class="fr-hub-button" href="{{ social_links.discord }}" target="_blank" rel="noopener noreferrer">Rejoindre Fun Row</a>
+        </div>
+    </header>
+
+    <section class="fr-hub-split" aria-labelledby="club-week">
+        <div>
+            <h2 id="club-week">Au programme</h2>
+            <p>Horaires de Paris.</p>
+            <a class="fr-hub-link" href="/tournaments">Tout le calendrier</a>
+        </div>
+        <ul class="fr-hub-agenda">
+        {% for slot in weekly_program.slots %}
+            {% set tournament = slot.tournament or {} %}
+            <li>
+                <span>{{ slot.day_label }} · {{ slot.start }}</span>
+                <strong>{{ tournament.format or slot.format }}</strong>
+                <span>{{ slot.status_label }}</span>
+                {% if tournament.id %}<a href="/tournaments/{{ tournament.id }}">Fiche du tournoi</a>{% endif %}
+            </li>
+        {% else %}
+            <li>Aucun tournoi prévu cette semaine.</li>
+        {% endfor %}
+        </ul>
+    </section>
+
+    <section class="fr-hub-directory" aria-labelledby="club-community">
+        <h2 id="club-community">La communauté</h2>
+        <div class="fr-hub-routes">
+            <a href="/participants"><strong>Participants</strong><span>Retrouver les duellistes du serveur</span></a>
+            <a href="/equipes"><strong>Équipes</strong><span>Consulter le classement des duos</span></a>
+            <a href="/results"><strong>Résultats</strong><span>Voir les derniers matchs terminés</span></a>
+            <a href="/guide"><strong>Guide des joueurs</strong><span>Retrouver une commande Discord</span></a>
+        </div>
+    </section>
+</article>
+{% endblock %}

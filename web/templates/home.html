@@ -1,63 +1,172 @@
 {% extends "base.html" %}
-{% block title %}Hamtaro — Les tournois de Fun Row{% endblock %}
+{% block title %}Fun Row · Tournois Yu-Gi-Oh!{% endblock %}
+{% block head_extra %}
+<link rel="preload" as="image" href="/static/funrow-club/dragon.webp">
+<link rel="stylesheet" href="/static/funrow-home.css?v=1">
+<script src="/static/funrow-home.js?v=1" defer></script>
+{% endblock %}
 {% block content %}
-<section class="home-hero" data-home-page>
-    <div class="home-hero-content">
-
-        <h1>Les tournois Yu-Gi-Oh!<br>de Fun Row</h1>
-
-        <p class="home-hero-text">
-            Hamtaro est le bot de Jjetgames pour s’inscrire aux tournois, suivre ses matchs et consulter les résultats.
-        </p>
-
-        <div class="home-hero-actions">
-            <a class="primary-button" href="#cette-semaine">
-                Programme de la semaine
-            </a>
-
-            <a class="home-secondary-button" href="/guide">
-                Apprendre à utiliser Hamtaro
-            </a>
+{% set featured = namespace(slot=none) %}
+{% for slot in weekly_program.slots %}
+    {% if not featured.slot and slot.tournament and slot.status_label == "Inscriptions ouvertes" %}
+        {% set featured.slot = slot %}
+    {% endif %}
+{% endfor %}
+<div class="fr-home" data-home-page>
+    <section class="fr-home-cover" aria-labelledby="page-title">
+        <div class="hero">
+            <div class="hero-picture">
+                <img src="/static/funrow-club/dragon.webp" alt="" width="800" height="800" fetchpriority="high">
+            </div>
+            <div class="hero-copy">
+                <p class="fr-home-kicker">Hamtaro Cup · Yu-Gi-Oh!</p>
+                <h1 id="page-title">Les tournois<br>de Fun Row.</h1>
+                {% if featured.slot %}
+                    {% set slot = featured.slot %}
+                    <p class="fr-home-lead">{{ slot.tournament.format or slot.format }} · {{ slot.day_label }} à {{ slot.start }}</p>
+                    <div class="fr-home-actions">
+                        <a class="fr-home-button" href="/tournaments/{{ slot.tournament.id }}">Voir le tournoi ouvert</a>
+                        <a href="#programme">Tout le programme</a>
+                    </div>
+                {% elif current_tournaments %}
+                    <p class="fr-home-lead">{{ current_tournaments | length }} tournoi{{ 's' if current_tournaments | length > 1 }} en cours</p>
+                    <div class="fr-home-actions">
+                        <a class="fr-home-button" href="/matches">Suivre les matchs</a>
+                        <a href="#programme">Tout le programme</a>
+                    </div>
+                {% else %}
+                    <p class="fr-home-lead">Les rendez-vous du samedi et du dimanche.</p>
+                    <a class="fr-home-button" href="#programme">Voir le programme</a>
+                {% endif %}
+            </div>
+            <button type="button" id="motion-toggle" aria-pressed="false" hidden>Animations</button>
         </div>
-    </div>
+    </section>
 
-    <aside class="home-status-panel">
-        <div class="home-stat-grid">
-            <article>
-                <small>Inscriptions ouvertes</small>
-                <strong>{{ home_stats.open }}</strong>
-            </article>
-
-            <article>
-                <small>Tournois en cours</small>
-                <strong>{{ home_stats.active }}</strong>
-            </article>
-
-            <article>
-                <small>Tournois archivés</small>
-                <strong>{{ home_stats.archived }}</strong>
-            </article>
-
-            <article>
-                <small>Commandes disponibles</small>
-                <strong>{{ home_stats.commands }}</strong>
-            </article>
+    <section class="program" id="programme" aria-labelledby="program-title">
+        <div class="prog-head" id="cette-semaine">
+            <img src="/static/funrow-artworks/exodia.webp" alt="" width="1600" height="1035" loading="lazy">
+            <p>{{ weekly_program.label }} · Heure de Paris</p>
+            <h2 class="fr-home-display" id="program-title">Cette semaine.</h2>
+            <a href="/tournaments">Calendrier complet</a>
         </div>
+        <div id="events">
+            {% for slot in weekly_program.slots %}
+                {% set event = slot.tournament or {} %}
+                <details class="meet" data-status="{{ 'open' if slot.status_label == 'Inscriptions ouvertes' else 'cancelled' if 'annul' in slot.status_label|lower else 'other' }}">
+                    <summary class="meet-summary">
+                        <span class="meet-date">{{ slot.day_label }} · {{ slot.start }} – {{ slot.end }}</span>
+                        <strong class="meet-name">{{ event.format or slot.format }}</strong>
+                        <span class="meet-status">{{ slot.status_label }}</span>
+                        <span class="meet-toggle" aria-hidden="true"></span>
+                    </summary>
+                    <div class="meet-body">
+                        <dl class="meet-facts">
+                            <div><dt>Structure</dt><dd>{{ 'Rondes suisses' if (event.format or slot.format) == 'Suisse' else 'Élimination directe' }}</dd></div>
+                            <div><dt>Inscriptions</dt><dd>{% if event %}{{ event.participant_count or 0 }} / {{ event.max_players }} joueurs{% else %}Ouverture {{ slot.registration_opens }}{% endif %}</dd></div>
+                            <div><dt>Clôture</dt><dd>{{ slot.registration_closes }}</dd></div>
+                            <div><dt>Plateforme</dt><dd>{{ slot.platform }}</dd></div>
+                            <div><dt>Code</dt><dd>{{ event.code or slot.code }}</dd></div>
+                        </dl>
+                        {% if event %}
+                            <a href="/tournaments/{{ event.id }}">Voir la fiche du tournoi</a>
+                        {% else %}
+                            <a href="/formats">Consulter le règlement</a>
+                        {% endif %}
+                    </div>
+                </details>
+            {% else %}
+                <p>Aucun tournoi programmé cette semaine.</p>
+            {% endfor %}
+            <nav class="fr-home-shortcuts" aria-label="Activité des tournois">
+                <a href="/tournaments#tournois-ouverts">Inscriptions <b>{{ home_stats.open }}</b></a>
+                <a href="/matches">En cours <b>{{ home_stats.active }}</b></a>
+                <a href="/archives">Archives <b>{{ home_stats.archived }}</b></a>
+            </nav>
+            {% if current_tournaments %}
+                <div class="fr-home-live">
+                    <h3>Tournois en cours</h3>
+                    {% for event in current_tournaments %}
+                        <a href="/tournaments/{{ event.id }}">{{ event.name }} · {{ event.format }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </section>
 
-        <a href="/tournaments" class="home-status-link">
-            Consulter toute l'activité →
-        </a>
-    </aside>
-</section>
-<section class="cup-section" id="cette-semaine" aria-labelledby="weekly-title">
-  <div class="section-heading"><div><p class="eyebrow">{{ weekly_program.label }}</p><h2 id="weekly-title">Cette semaine</h2></div><a class="text-link" href="/tournaments">Tout le planning →</a></div>
-  {% include "weekly_cards.html" %}
-</section>
-<section class="cup-join cup-section" id="participer" aria-labelledby="join-title">
-  <div><h2 id="join-title">Comment s’inscrire</h2><a class="primary-button" href="{{ social_links.discord }}" target="_blank" rel="noopener noreferrer">Ouvrir Fun Row ↗</a></div>
-  <ol class="cup-steps"><li><strong>Rejoins le serveur</strong><p>Sur Discord, ouvre <code>/hamtaro</code> pour accéder au menu.</p></li><li><strong>Choisis ton tournoi</strong><p>Vérifie le format et l’horaire. Clique sur <b>S’inscrire</b>, puis indique ton deck.</p></li><li><strong>Retrouve ton adversaire</strong><p>Sois prêt à l’heure. Utilise le menu Hamtaro pour suivre ton match et déclarer le résultat.</p></li></ol>
-</section>
-{% if current_tournaments %}
-<section class="cup-section"><div class="section-heading"><div><h2>En cours</h2></div><a class="text-link" href="/matches">Voir les matchs →</a></div><div class="cup-live-grid">{% for tournament in current_tournaments %}<a class="cup-live-card" href="/tournaments/{{ tournament.id }}"><span class="cup-badge">En cours</span><h3>{{ tournament.name }}</h3><p>{{ tournament.participant_count or 0 }} joueurs · {{ tournament.format }}</p><span>Suivre le tournoi →</span></a>{% endfor %}</div></section>
-{% endif %}
+    <section class="art-section" id="archetypes" aria-labelledby="art-title">
+        <div class="art-scene">
+            <img class="wall" src="/static/funrow-artworks/world-legacy.webp" width="1920" height="1013" alt="" loading="lazy">
+            <div class="art-copy">
+                <h2 class="fr-home-display" id="art-title">Les<br>archétypes.</h2>
+                <div class="fr-home-actions"><a href="/archetypes">Explorer le catalogue</a><a href="/espace-decks">Espace decks</a></div>
+            </div>
+        </div>
+        {% set decks = [
+            ["Yeux Bleus", "Dragon Blanc aux Yeux Bleus", "/archetypes/blue-eyes", "/static/archetype_artworks/f46a9ef1aaaf7613a0e60f65.jpg", 27],
+            ["Calice du Monde", "Auram le Maître des Épées du Calice du Monde", "/archetypes/calice-du-monde", "/static/funrow-artworks/calice-du-monde-carte.webp", 33],
+            ["Mémento", "Mémentoal Tecuhtlica - Création Combinée", "/archetypes/memento", "/static/archetype_artworks/275d8e5382981f94223f4f7e.jpg", 40],
+            ["Assaut de l’Air", "Assaut de l’Air - As - Raye", "/archetypes/sky-striker", "/static/archetype_artworks/d21603dfcce8905649f454e9.jpg", 20],
+            ["Seigneur Lumière", "Minerva la Glorifiée, Seigneur Lumière", "/archetypes/seigneur-lumiere", "/static/funrow-artworks/seigneur-lumiere-carte.webp", 30],
+            ["Rose Noir", "Dragon Rose Noire", "/archetypes/rose-noir", "/static/archetype_artworks/8df6deef32607add8fdf17ce.jpg", 45],
+            ["Ninja", "Ninja Armure Vent", "/archetypes/ninja", "/static/archetype_artworks/8d6953ac3bd0b6720f042237.jpg", 34],
+            ["Six Samouraïs", "Six Samouraïs Légendaires - Shi En", "/archetypes/six-samourais", "/static/funrow-artworks/six-samourais-carte.webp", 32],
+            ["Mimigoule", "Géant Mimigoule", "/archetypes/mimighoul", "/static/archetype_artworks/16992020ee862677853bb65d.jpg", 37],
+            ["D/D/D", "D/D/D Roi Planificateur Deus Machinex", "/archetypes/d-d-d", "/static/archetype_artworks/d263e0bc7aa1daa32bc90647.jpg", 20],
+            ["Marqué", "Miroirjade le Dragon de la Lame de Glace", "/archetypes/marque", "/static/funrow-artworks/marque-carte.webp", 40],
+            ["Ange Déchu", "Bannissement Ange Déchu", "/archetypes/darklord", "/static/archetype_artworks/f5ca17bc5a0cd672538acc2e.jpg", 46],
+            ["Métalmorphe Mitsurugi", "Dragon de Métal Noir Entier aux Yeux Rouges", "/archetypes/metalmorphe-mitsurugi", "/static/archetype_artworks/5bd883ac7a2c71f7a05b8ccf.jpg", 35],
+            ["Chevaliers Fantômes Mitsurugi", "Les Chevaliers Fantômes de la Cape Décomposée", "/archetypes/phantom-knights-mitsurugi", "/static/archetype_artworks/52d087fba3a3032fec5274f0.jpg", 40]
+        ] %}
+        <div class="gallery">
+            <div class="gallery-head">
+                <h3>{{ decks|length }} archétypes à découvrir</h3>
+                <div class="fr-home-controls" hidden>
+                    <button type="button" id="rail-prev" aria-label="Archétype précédent">←</button>
+                    <button type="button" id="rail-next" aria-label="Archétype suivant">→</button>
+                </div>
+            </div>
+            <div class="rail" id="rail" role="region" aria-label="Galerie des archétypes" tabindex="0">
+                {% for name, card, url, image, focus in decks %}
+                    <figure class="deck-card">
+                        <a class="deck-art" href="{{ url }}" aria-label="Fiche de l’archétype {{ name }}">
+                            <img src="{{ image }}" alt="{{ card }}" decoding="async" loading="lazy" style="object-position:50% {{ focus }}%">
+                        </a>
+                        <figcaption>
+                            <a href="{{ url }}">{{ name }}</a>
+                            <button type="button" class="gallery-open" aria-label="Agrandir {{ card }}" hidden>Agrandir</button>
+                        </figcaption>
+                    </figure>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="club-wrap" id="club" aria-labelledby="club-title">
+        <div class="club" id="participer">
+            <img class="wall" src="/static/funrow-artworks/world-chalice.webp" width="1920" height="1182" alt="" loading="lazy">
+            <div class="club-copy">
+                <h2 class="fr-home-display" id="club-title">Jouer avec<br>Fun Row.</h2>
+                <p>Sur notre Discord, ouvre <strong>/hamtaro</strong> et choisis ton tournoi.</p>
+                <div class="fr-home-actions">
+                    <a class="fr-home-button" href="{{ social_links.discord }}">Rejoindre le club</a>
+                    <a href="/club">Notre club</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <dialog class="viewer" aria-labelledby="viewer-name">
+        <header><h2 id="viewer-name">Illustration</h2><button type="button" class="viewer-close" autofocus>Fermer</button></header>
+        <img id="viewer-img" alt="">
+        <footer>
+            <span id="viewer-position" aria-label="Position dans la galerie"></span>
+            <a id="viewer-link" href="/archetypes">Voir l’archétype</a>
+            <div class="fr-home-controls">
+                <button type="button" id="viewer-prev" aria-label="Illustration précédente">←</button>
+                <button type="button" id="viewer-next" aria-label="Illustration suivante">→</button>
+            </div>
+        </footer>
+    </dialog>
+</div>
 {% endblock %}

@@ -1,21 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Meta Center · Hamtaro{% endblock %}
+{% block title %}Archétypes · Fun Row{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="/static/archetypes.css">
-<link rel="stylesheet" href="/static/competitive_suite.css">
 
 <section class="competitive-hero">
-  <div>
-    <span class="competitive-kicker">HAMTARO META CENTER</span>
-    <h1>Méta & Archétypes</h1>
-    <p>Popularité, tendances, win rates, match-ups, meilleurs pilotes et decks émergents.</p>
-  </div>
-  <div class="competitive-periods" data-meta-periods>
-    <button type="button" data-period="7d">7 jours</button>
-    <button type="button" data-period="30d" class="active">30 jours</button>
-    <button type="button" data-period="season">Saison</button>
-    <button type="button" data-period="all">Historique</button>
-  </div>
+  <h1>Archétypes</h1>
 </section>
 
 <form class="archetype-toolbar" action="/archetypes" method="get">
@@ -36,7 +25,7 @@
     <span>Trier par</span>
     <select name="sort">
       <option value="players" {% if sort_by == 'players' %}selected{% endif %}>Joueurs</option>
-      <option value="win_rate" {% if sort_by == 'win_rate' %}selected{% endif %}>Win rate</option>
+      <option value="win_rate" {% if sort_by == 'win_rate' %}selected{% endif %}>Taux de victoire</option>
       <option value="matches" {% if sort_by == 'matches' %}selected{% endif %}>Matchs</option>
       <option value="wins" {% if sort_by == 'wins' %}selected{% endif %}>Victoires</option>
       <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Nom</option>
@@ -67,7 +56,6 @@
         <div><strong>{{ item.wins }}</strong><span>victoires</span></div>
         <div><strong>{{ item.losses + item.double_losses }}</strong><span>défaites</span></div>
       </div>
-      <div class="competitive-card-insights" data-meta-deck="{{ item.deck }}"></div>
       <div class="archetype-actions">
         <a href="/archetypes/{{ item.slug }}{% if selected_format %}?format={{ selected_format }}{% endif %}">Voir la fiche</a>
         <span>/artwork propose</span>
