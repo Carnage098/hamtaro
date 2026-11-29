@@ -1025,11 +1025,24 @@ class PublicWebsiteCog(commands.Cog):
             "archived": len(archived_tournaments),
         }
 
+        upcoming = public_schedule(tournaments, upcoming_only=True)
+        featured_slot = min(
+            (
+                slot
+                for month in upcoming["months"]
+                for slot in month["slots"]
+                if slot["status_label"] == "Inscriptions ouvertes"
+            ),
+            key=lambda slot: (slot["date"], slot["start"]),
+            default=None,
+        )
+
         return self.render(
             "home.html",
             request=request,
             home_stats=home_stats,
             weekly_program=weekly_schedule(tournaments),
+            featured_slot=featured_slot,
             current_tournaments=current_tournaments,
         )
 

@@ -6,12 +6,6 @@
 <script src="/static/funrow-home.js?v=1" defer></script>
 {% endblock %}
 {% block content %}
-{% set featured = namespace(slot=none) %}
-{% for slot in weekly_program.slots %}
-    {% if not featured.slot and slot.tournament and slot.status_label == "Inscriptions ouvertes" %}
-        {% set featured.slot = slot %}
-    {% endif %}
-{% endfor %}
 <div class="fr-home" data-home-page>
     <section class="fr-home-cover" aria-labelledby="page-title">
         <div class="hero">
@@ -21,8 +15,8 @@
             <div class="hero-copy">
                 <p class="fr-home-kicker">Hamtaro Cup · Yu-Gi-Oh!</p>
                 <h1 id="page-title">Les tournois<br>de Fun Row.</h1>
-                {% if featured.slot %}
-                    {% set slot = featured.slot %}
+                {% if featured_slot %}
+                    {% set slot = featured_slot %}
                     <p class="fr-home-lead">{{ slot.tournament.format or slot.format }} · {{ slot.day_label }} à {{ slot.start }}</p>
                     <div class="fr-home-actions">
                         <a class="fr-home-button" href="/tournaments/{{ slot.tournament.id }}">Voir le tournoi ouvert</a>
@@ -34,6 +28,9 @@
                         <a class="fr-home-button" href="/matches">Suivre les matchs</a>
                         <a href="#programme">Tout le programme</a>
                     </div>
+                {% elif home_stats.open %}
+                    <p class="fr-home-lead">{{ home_stats.open }} tournoi{{ 's' if home_stats.open > 1 }} ouvert{{ 's' if home_stats.open > 1 }} aux inscriptions.</p>
+                    <a class="fr-home-button" href="/tournaments#tournois-ouverts">Voir les inscriptions</a>
                 {% else %}
                     <p class="fr-home-lead">Les rendez-vous du samedi et du dimanche.</p>
                     <a class="fr-home-button" href="#programme">Voir le programme</a>
