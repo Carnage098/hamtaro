@@ -107,56 +107,42 @@ html[data-motion="off"] .deck-art img { transition:none; }
   #motion-toggle {display:none}
   .hero-picture,.hero-picture .wall {transform:none!important;animation:none!important}
 }
-/* Light follows the printed details in the two backdrops. */
-.art-scene .art-light,
-.club .art-light {
-    position: absolute;
-    pointer-events: none;
-    z-index: -2;
-}
-.art-light .star-glint {
-    position: absolute;
-    width: clamp(7px, 1.25vw, 18px);
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    background: radial-gradient(closest-side, #fff 4%, #d8eeffb0 24%, #a1d2ff36 53%, transparent);
-    animation: star-light var(--cycle) ease-in-out var(--delay) infinite alternate;
-}
-.art-light .star-glint::before,
-.art-light .star-glint::after {
-    content: "";
-    position: absolute;
-    inset: 47% 0;
-    background: linear-gradient(90deg, transparent, #d5ecffb3 50%, transparent);
-}
-.art-light .star-glint::after { transform: rotate(90deg); }
-@keyframes star-light {
-    from { opacity: .12; transform: scale(.75); }
-    to { opacity: .8; transform: scale(1.13); }
-}
-.club .water-light {
-    position: absolute;
-    inset: 0;
-    background-size: 100% 100%;
-    /* Follow the waterline, curving below the base of the bottle. */
-    clip-path: polygon(0 83%, 65% 82%, 63% 88.8%, 81% 90%, 84% 83%, 100% 83%, 100% 100%, 0 100%);
-    mask-image: linear-gradient(to bottom, transparent 82%, black 88%, black 98%, transparent);
-    filter: brightness(1.5);
-    animation: wave-light 7.8s ease-in-out infinite alternate;
-}
-@keyframes wave-light {
-    from { opacity: .2; transform: translateX(-.15%); }
-    to { opacity: .7; transform: translateX(.22%); }
-}
-@media (min-width:641px) {
-    .club .wall { object-position: 50% 88%; }
-}
-.art-light:not(.in-view) > * { animation-play-state: paused; }
-html[data-motion="off"] .art-light { display: none; }
-@media (prefers-reduced-motion:reduce) {
-    .art-light { display: none; }
-}
 
+/* Panoramas du mode Solo et visuels de tournoi. */
+.program{align-items:center;gap:clamp(26px,4.3vw,80px)}
+.prog-head{position:relative;isolation:isolate;overflow:hidden;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:clamp(340px,34vw,545px);padding:clamp(20px,2.2vw,38px);background:#171611}
+.schedule-art,.footer-print{display:block;width:100%;height:100%;object-fit:cover}
+.schedule-art{position:absolute;inset:0;z-index:-2;object-position:50% 44%}
+.prog-head::before,.footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.prog-head::before{background:linear-gradient(0deg,#040403ef,transparent 58%)}
+.prog-head .display{font-size:clamp(2rem,3.3vw,4rem);margin:.35rem 0 .8rem}
+.prog-head .subhead{color:#e4dfd3}
+.art-scene{background:#231a21;min-height:clamp(370px,44vw,730px)}
+.art-scene .wall{width:100%;object-position:50% 48%}
+.art-scene::before{background:linear-gradient(90deg,#110918db,rgba(21,12,22,.48) 35%,transparent 72%)}
+.club{background:#0b2233;min-height:clamp(420px,43vw,710px)}
+.club .wall{object-position:55% 42%}
+.club::before{background:linear-gradient(90deg,#041423ee 0%,#061622a8 33%,transparent 65%)}
+.footer{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.15rem;isolation:isolate;overflow:hidden;min-height:clamp(210px,22vw,340px);margin:0 var(--gutter) var(--gutter);background:#06090e;padding:2.5rem calc(var(--pad) - var(--gutter))}
+.footer-art{position:absolute;inset:0 0 0 24%;z-index:-2}
+.footer-print{object-position:50% 9%;filter:brightness(1.55)}
+.footer::before{background:linear-gradient(90deg,#06090e 23%,#06090eb0 52%,transparent 86%)}
+.art-credits{font-size:.8rem}.art-credits summary{width:fit-content;text-decoration:underline;text-underline-offset:.23em}.art-credits ul{padding-left:1.1rem;margin:.7rem 0 0}.art-credits li{margin:.35rem 0}
+@keyframes panorama-float{from{transform:scale(1)}to{transform:scale(1.035)}}
+html[data-motion="on"] :is(.art-scene,.club) .wall{animation:panorama-float 18s ease-in-out infinite alternate;animation-play-state:paused}
+html[data-motion="on"] :is(.art-scene,.club).art-visible .wall{animation-play-state:running}
+@media(max-width:640px){
+ .prog-head{min-height:320px;padding:20px}
+ .prog-head .display{font-size:clamp(1.9rem,8vw,2.65rem)}
+ .art-scene{align-items:flex-end;min-height:460px}.art-scene .wall{object-position:63% 50%}
+ .art-scene::before,.club::before{background:linear-gradient(0deg,#070a12f2 0%,#0b0c1459 43%,transparent 70%)}
+ .art-copy{margin-bottom:1.65rem}
+ .club{align-items:flex-end;min-height:510px}.club .wall{object-position:55% 50%}.club-copy{padding-bottom:1.5rem}
+ .club-copy p{margin:.75rem 0 1rem}
+ .footer{min-height:250px}.footer-art{inset:0 0 0 13%}.footer-print{object-position:50% 6%}
+ .footer::before{background:linear-gradient(90deg,#05090ee8,#06090eac 47%,#06090e35)}
+}
+@media(prefers-reduced-motion:reduce){html[data-motion] :is(.art-scene,.club) .wall{animation:none}}
 </style></head><body>
 <a class="skip" href="#programme">Passer au programme</a>
 <header class="mast"><a class="logo" href="/" aria-label="Fun Row, accueil">FUN ROW</a><nav class="primary" aria-label="Navigation principale"><a href="#programme">Programme</a><a href="/matches">Matchs</a><a href="/formats">Formats</a><a href="#archetypes">Archétypes</a><a href="/guide">Guide</a></nav>
@@ -164,16 +150,21 @@ html[data-motion="off"] .art-light { display: none; }
 <nav id="mobile-menu" aria-label="Menu mobile" hidden><a href="#programme">Programme</a><a href="/matches">Matchs</a><a href="/formats">Formats</a><a href="#archetypes">Archétypes</a><a href="/guide">Guide des joueurs</a></nav></header>
 <div class="week-strip"><span id="strip-content">Hamtaro Cup · <a href="/tournaments">Calendrier des tournois</a></span></div>
 <main><section class="hero-pin" aria-labelledby="page-title"><div class="hero"><div class="hero-picture"><img class="wall" src="/static/funrow-club/dragon.webp" alt="" fetchpriority="high"></div><div class="hero-copy"><h1 id="page-title">Les tournois<br>de Fun Row.</h1><p>Yu-Gi-Oh! en tournoi, le samedi et le dimanche.</p><a class="button" href="#programme">Voir le programme</a></div><span class="hero-foot">Hamtaro Cup</span><button type="button" id="motion-toggle" aria-pressed="false" hidden>Animations</button></div></section>
-<section class="panel program" id="programme" aria-labelledby="program-title"><div class="prog-head"><p class="subhead" id="week-label">Hamtaro Cup</p><h2 class="display" id="program-title">Cette<br>semaine.</h2><a class="under" href="/tournaments">Calendrier complet</a></div><div id="events"><a href="/tournaments">Consulter le calendrier</a></div></section>
-<section class="panel art-section" id="archetypes" aria-labelledby="art-title"><div class="art-scene"><img class="wall" src="/static/funrow-club/stars.webp" alt="" loading="lazy"><div class="art-copy"><h2 class="display" id="art-title">Les<br>archétypes.</h2><a class="under" href="/archetypes">Explorer les decks de Fun Row</a></div></div>
+<section class="panel program" id="programme" aria-labelledby="program-title"><div class="prog-head"><img class="schedule-art" src="/static/funrow-artworks/exodia.webp" width="1600" height="1035" alt="" decoding="async" loading="lazy"><p class="subhead" id="week-label">Hamtaro Cup</p><h2 class="display" id="program-title">Cette semaine.</h2><a class="under" href="/tournaments">Calendrier complet</a></div><div id="events"><a href="/tournaments">Consulter le calendrier</a></div></section>
+<section class="panel art-section" id="archetypes" aria-labelledby="art-title"><div class="art-scene"><img class="wall" src="/static/funrow-artworks/world-legacy.webp" width="1920" height="1013" alt="" decoding="async" loading="lazy"><div class="art-copy"><h2 class="display" id="art-title">Les<br>archétypes.</h2><a class="under" href="/archetypes">Explorer les decks de Fun Row</a></div></div>
 <div class="gallery"><div class="gallery-head"><h3>Cartes à découvrir</h3><div class="controls"><button id="rail-prev" aria-label="Faire défiler vers la carte précédente">←</button><button id="rail-next" aria-label="Faire défiler vers la carte suivante">→</button></div></div>
 <div class="rail" id="rail" role="region" aria-label="Galerie des cartes" tabindex="0">
 <figure class="deck-card"><a class="deck-art" href="/archetypes/blue-eyes"><img src="/static/archetype_artworks/f46a9ef1aaaf7613a0e60f65.jpg" loading="lazy" alt="Dragon Blanc aux Yeux Bleus" style="object-position:50% 27%"></a><figcaption><a href="/archetypes/blue-eyes">Dragon Blanc aux Yeux Bleus</a><button class="gallery-open" aria-label="Agrandir : Dragon Blanc aux Yeux Bleus">Agrandir</button></figcaption></figure>
 <figure class="deck-card"><a class="deck-art" href="/archetypes/rose-noir"><img src="/static/archetype_artworks/8df6deef32607add8fdf17ce.jpg" loading="lazy" alt="Dragon Rose Noire" style="object-position:50% 45%"></a><figcaption><a href="/archetypes/rose-noir">Dragon Rose Noire</a><button class="gallery-open" aria-label="Agrandir : Dragon Rose Noire">Agrandir</button></figcaption></figure>
 <figure class="deck-card"><a class="deck-art" href="/archetypes/d-d-d"><img src="/static/archetype_artworks/d263e0bc7aa1daa32bc90647.jpg" loading="lazy" alt="D/D/D Roi Planificateur Deus Machinex" style="object-position:50% 20%"></a><figcaption><a href="/archetypes/d-d-d">D/D/D Roi Planificateur Deus Machinex</a><button class="gallery-open" aria-label="Agrandir : D/D/D Roi Planificateur Deus Machinex">Agrandir</button></figcaption></figure>
 </div></div></section>
-<section class="panel club-wrap" id="club" aria-labelledby="club-title"><div class="club"><img class="wall" src="/static/funrow-club/sea.webp" alt="" loading="lazy"><div class="club-copy"><h2 class="display" id="club-title">Jouer avec<br>Fun Row.</h2><p>Sur notre Discord, ouvre <strong>/hamtaro</strong> pour t’inscrire au prochain tournoi.</p><a class="button" href="https://discord.gg/ZGUhg8yTZC">Rejoindre le club</a></div></div></section></main>
-<footer class="footer"><a href="/" class="logo">FUN ROW</a><nav aria-label="Liens du club"><a href="/tournaments">Calendrier</a><a href="/matches">Matchs</a><a href="/participants">Participants</a><a href="/equipes">Équipes</a><a href="/guide">Guide</a></nav></footer>
+<section class="panel club-wrap" id="club" aria-labelledby="club-title"><div class="club"><img class="wall" src="/static/funrow-artworks/world-chalice.webp" width="1920" height="1182" alt="" decoding="async" loading="lazy"><div class="club-copy"><h2 class="display" id="club-title">Jouer avec<br>Fun Row.</h2><p>Sur notre Discord, ouvre <strong>/hamtaro</strong> pour t’inscrire au prochain tournoi.</p><a class="button" href="https://discord.gg/ZGUhg8yTZC">Rejoindre le club</a></div></div></section></main>
+<footer class="footer"><picture class="footer-art"><source media="(max-width:640px)" srcset="/static/funrow-artworks/sky-striker-mobile.webp"><img class="footer-print" src="/static/funrow-artworks/sky-striker.webp" width="1600" height="1100" alt="" decoding="async" loading="lazy"></picture><a href="/" class="logo">FUN ROW</a><nav aria-label="Liens du club"><a href="/tournaments">Calendrier</a><a href="/matches">Matchs</a><a href="/participants">Participants</a><a href="/equipes">Équipes</a><a href="/guide">Guide</a></nav>
+<details class="art-credits"><summary>Sources des illustrations</summary><ul>
+<li><a href="https://www.konami.com/yugioh/worldchampionship/2025/en/">Exodia et le Puzzle du Millénium · World Championship 2025</a></li>
+<li><a href="https://www.spriters-resource.com/pc_computer/yugiohmasterduel/asset/169059/">L’Héritage du Monde et le Calice du Monde · Yu-Gi-Oh! Master Duel</a></li>
+<li><a href="https://www.konami.com/yugioh/thechronicles/en/">Raye et Roze · Yu-Gi-Oh! Card Game The Chronicles</a></li>
+</ul></details></footer>
 <dialog class="viewer" aria-labelledby="viewer-name"><header><h2 id="viewer-name">Illustration</h2><button class="viewer-close" autofocus>Fermer</button></header><img id="viewer-img" alt=""><footer><a id="viewer-link" href="/archetypes">Voir l’archétype</a><div class="controls"><button id="viewer-prev" aria-label="Illustration précédente">←</button><button id="viewer-next" aria-label="Illustration suivante">→</button></div></footer></dialog>
 <script>
 const menuButton=document.getElementById('menu-toggle');
@@ -389,62 +380,8 @@ viewer.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.k
   window.addEventListener('resize',requestDraw);
   apply();
 })();
-(() => {
-  // Positions measured on the original 350 x 350 night illustration.
-  const stars = [
-    [165, 15, 5.2, -1.2],
-    [140, 32, 4.6, -2.8],
-    [167, 85, 6.3, -3.5],
-    [202, 160, 5.6, -0.9],
-    [188, 214, 4.9, -3.2]
-  ];
-  const visibility = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      entry.target.querySelector('.art-light')?.classList.toggle('in-view', entry.isIntersecting);
-    }
-  });
-
-  for (const scene of document.querySelectorAll('.art-scene, .club')) {
-    const image = scene.querySelector('img.wall');
-    if (!image) continue;
-    const light = document.createElement('div');
-    light.className = 'art-light';
-    light.setAttribute('aria-hidden', 'true');
-    image.after(light);
-    const isSea = scene.classList.contains('club');
-    if (isSea) {
-      const water = document.createElement('div');
-      water.className = 'water-light';
-      light.append(water);
-    } else {
-      for (const [x, y, seconds, delay] of stars) {
-        const star = document.createElement('i');
-        star.className = 'star-glint';
-        star.style.left = (100 * x / 350) + '%';
-        star.style.top = (100 * y / 350) + '%';
-        star.style.setProperty('--cycle', seconds + 's');
-        star.style.setProperty('--delay', delay + 's');
-        light.append(star);
-      }
-    }
-
-    function alignToImage() {
-      if (!image.naturalWidth || !image.clientWidth || !image.clientHeight) return;
-      const scale = Math.max(image.clientWidth / image.naturalWidth, image.clientHeight / image.naturalHeight);
-      const w = image.naturalWidth * scale;
-      const h = image.naturalHeight * scale;
-      const [x, y] = getComputedStyle(image).objectPosition.split(' ').map(parseFloat);
-      light.style.width = w + 'px';
-      light.style.height = h + 'px';
-      light.style.left = image.offsetLeft + (image.clientWidth - w) * x / 100 + 'px';
-      light.style.top = image.offsetTop + (image.clientHeight - h) * y / 100 + 'px';
-      if (isSea) light.firstChild.style.backgroundImage = 'url("' + image.currentSrc + '")';
-    }
-    image.addEventListener('load', alignToImage);
-    new ResizeObserver(alignToImage).observe(image);
-    alignToImage();
-    visibility.observe(scene);
-  }
-})();
-
+const panoramaObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle('art-visible',entry.isIntersecting);
+});
+document.querySelectorAll('.art-scene, .club').forEach(section => panoramaObserver.observe(section));
 </script></body></html>
